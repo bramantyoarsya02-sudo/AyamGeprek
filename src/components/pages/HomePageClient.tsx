@@ -10,6 +10,7 @@ import AnimatedContent from "@/components/AnimatedContent";
 import FadeContent from "@/components/FadeContent";
 import CountUp from "@/components/CountUp";
 import Magnet from "@/components/Magnet";
+import CircularGallery from "@/components/CircularGallery";
 import MenuCard from "@/components/MenuCard";
 import { InstagramIcon, YouTubeIcon } from "@/components/BrandIcons";
 import { useCart } from "@/components/providers/CartContext";
@@ -76,7 +77,17 @@ export default function HomePageClient({
   const [activeArticle, setActiveArticle] = useState<KitchenArticle | null>(
     null
   );
-  const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
+
+  const circularGalleryItems = React.useMemo(
+    () =>
+      gallery.map((photo) => ({
+        image: photo.image,
+        text: photo.tag.replace(/^#/, ""),
+        description: photo.caption,
+        alt: photo.caption,
+      })),
+    [gallery]
+  );
 
   // Live SQLite Reviews & Comments State
   const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
@@ -549,41 +560,65 @@ export default function HomePageClient({
         </AnimatedContent>
       </section>
 
-      {/* 6. Galeri Instagram (Tight Clean 4x2 Photo Grid like Reference!) */}
-      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-16 lg:pb-20">
-        <AnimatedContent
-          distance={46}
-          scale={0.97}
-          duration={1.2}
-          ease="expo.out"
-          stagger={0.09}
-          threshold={0.07}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5"
-        >
-          {gallery.map((photo) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => setActivePhoto(photo)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-container-low cursor-pointer text-left"
-            >
-              <Image
-                src={photo.image}
-                alt={photo.caption}
-                fill
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors duration-300 flex items-end p-3.5">
-                <p className="text-xs text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 line-clamp-2">
-                  {photo.caption}
-                </p>
-              </div>
-            </button>
-          ))}
-        </AnimatedContent>
+      {/* 6. Galeri Instagram — React Bits CircularGallery */}
+      <section className="w-full pb-16 lg:pb-20 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-4 space-y-1.5">
+          <BlurText
+            text="Galeri Kami"
+            trigger="view"
+            blur={4}
+            distance={14}
+            delay={50}
+            stepDuration={0.38}
+            className="text-xs font-medium italic tracking-wide text-primary justify-center"
+          />
+          <SplitText
+            text="GALERI GEPREK-IN AJA"
+            tag="h2"
+            splitType="words"
+            effect="rise"
+            mask
+            trigger="view"
+            rootMargin="0px"
+            threshold={0.08}
+            delay={65}
+            duration={1.05}
+            ease="expo.out"
+            className="type-headline-lg uppercase text-on-surface block"
+          />
+          <p className="text-xs text-on-surface-variant">
+            Geser ke samping atau klik foto untuk melihat tampilan penuh
+          </p>
+        </div>
 
-        <div className="mt-6 text-center">
+        <FadeContent
+          effect="fade"
+          duration={1.25}
+          ease="power3.out"
+          threshold={0.08}
+          className="relative w-full h-[430px] sm:h-[500px] lg:h-[540px]"
+        >
+          <CircularGallery
+            items={circularGalleryItems}
+            bend={2.2}
+            textColor="#141414"
+            borderRadius={0.05}
+            font='600 22px "Plus Jakarta Sans", sans-serif'
+            scrollSpeed={1.8}
+            scrollEase={0.045}
+            itemSize={0.96}
+            itemAspect={1.05}
+            gap={0.22}
+            wave={0.65}
+            fadeEdges={0.14}
+            shadow={0.2}
+            autoScroll={0.32}
+            openOnClick
+            intro
+          />
+        </FadeContent>
+
+        <div className="mt-2 text-center px-6">
           <a
             href={SITE_CONFIG.socials.instagram}
             target="_blank"
@@ -894,53 +929,6 @@ export default function HomePageClient({
               </div>
             </div>
           </article>
-        </div>
-      )}
-
-      {/* Gallery Lightbox Modal */}
-      {activePhoto && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
-          <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-xs"
-            onClick={() => setActivePhoto(null)}
-          />
-          <div className="relative z-10 w-full max-w-lg rounded-xl bg-[#111111] text-white overflow-hidden shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setActivePhoto(null)}
-              className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-primary cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <div className="relative w-full aspect-square">
-              <Image
-                src={activePhoto.image}
-                alt={activePhoto.caption}
-                fill
-                sizes="(max-width: 640px) 100vw, 512px"
-                className="object-cover"
-              />
-            </div>
-            <div className="p-5 flex items-center justify-between gap-4">
-              <div>
-                <span className="text-[11px] font-semibold text-secondary-container uppercase tracking-wider">
-                  {activePhoto.tag}
-                </span>
-                <p className="text-sm text-white/85 mt-0.5">
-                  {activePhoto.caption}
-                </p>
-              </div>
-              <a
-                href={SITE_CONFIG.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/25 text-white text-xs font-medium hover:bg-white hover:text-[#141414] transition-colors"
-              >
-                <InstagramIcon className="w-3.5 h-3.5" />
-                <span>Instagram</span>
-              </a>
-            </div>
-          </div>
         </div>
       )}
     </div>
