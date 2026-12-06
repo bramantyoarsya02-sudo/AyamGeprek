@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { deleteMenuItem, updateMenuItem } from "@/lib/db";
 
 export async function PATCH(
   request: NextRequest,
@@ -8,36 +8,25 @@ export async function PATCH(
   try {
     const { id } = await context.params;
     const body = await request.json();
-    const db = await readDb();
-    const idx = db.menu.findIndex((m) => m.id === id);
 
-    if (idx === -1) {
+    const updated = await updateMenuItem(id, {
+      name: typeof body.name === "string" ? body.name : undefined,
+      description:
+        typeof body.description === "string" ? body.description : undefined,
+      price: typeof body.price === "number" ? body.price : undefined,
+      available:
+        typeof body.available === "boolean" ? body.available : undefined,
+      featured: typeof body.featured === "boolean" ? body.featured : undefined,
+    });
+
+    if (!updated) {
       return NextResponse.json(
         { error: "Menu tidak ditemukan." },
         { status: 404 }
       );
     }
 
-    const current = db.menu[idx];
-    db.menu[idx] = {
-      ...current,
-      name: typeof body.name === "string" && body.name.trim() ? body.name.trim() : current.name,
-      description:
-        typeof body.description === "string" && body.description.trim()
-          ? body.description.trim()
-          : current.description,
-      price:
-        typeof body.price === "number" && body.price > 0
-          ? Math.round(body.price)
-          : current.price,
-      available:
-        typeof body.available === "boolean" ? body.available : current.available,
-      featured:
-        typeof body.featured === "boolean" ? body.featured : current.featured,
-    };
-
-    await writeDb(db);
-    return NextResponse.json({ item: db.menu[idx] });
+    return NextResponse.json({ item: updated });
   } catch {
     return NextResponse.json(
       { error: "Gagal memperbarui menu." },
@@ -51,15 +40,12 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   const { id } = await context.params;
-  const db = await readDb();
-  const nextMenu = db.menu.filter((m) => m.id !== id);
-  if (nextMenu.length === db.menu.length) {
+  const deleted = await deleteMenuItem(id);
+  if (!deleted) {
     return NextResponse.json(
       { error: "Menu tidak ditemukan." },
       { status: 404 }
     );
   }
-  db.menu = nextMenu;
-  await writeDb(db);
   return NextResponse.json({ deleted: true, id });
 }

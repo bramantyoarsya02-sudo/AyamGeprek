@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { updateInquiryStatus } from "@/lib/db";
 import type { InquiryStatus } from "@/lib/types";
 
 export async function PATCH(
@@ -18,8 +18,7 @@ export async function PATCH(
       );
     }
 
-    const db = await readDb();
-    const inquiry = db.inquiries.find((i) => i.id === id);
+    const inquiry = await updateInquiryStatus(id, status);
     if (!inquiry) {
       return NextResponse.json(
         { error: "Pesan tidak ditemukan." },
@@ -27,8 +26,6 @@ export async function PATCH(
       );
     }
 
-    inquiry.status = status;
-    await writeDb(db);
     return NextResponse.json({ inquiry });
   } catch {
     return NextResponse.json(

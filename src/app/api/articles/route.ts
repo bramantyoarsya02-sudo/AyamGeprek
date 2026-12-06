@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
-import { readDb } from "@/lib/db";
+import { KITCHEN_ARTICLES } from "@/lib/static-content";
 
 export async function GET() {
-  const db = await readDb();
   return NextResponse.json({
-    articles: db.articles,
-    total: db.articles.length,
+    articles: KITCHEN_ARTICLES,
+    total: KITCHEN_ARTICLES.length,
   });
 }

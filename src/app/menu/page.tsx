@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readDb } from "@/lib/db";
+import { getMenuItems } from "@/lib/db";
 import MenuPageClient from "@/components/pages/MenuPageClient";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +11,6 @@ export const metadata: Metadata = {
 };
 
 export default async function MenuPage() {
-  const db = await readDb();
-  return <MenuPageClient initialMenu={db.menu} />;
+  const menu = await getMenuItems();
+  return <MenuPageClient initialMenu={menu} />;
 }

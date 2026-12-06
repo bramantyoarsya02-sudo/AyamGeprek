@@ -6,17 +6,20 @@ import {
   ClipboardList,
   UtensilsCrossed,
   MessageSquare,
+  Star,
   Plus,
   RefreshCw,
   CheckCircle2,
   XCircle,
   TrendingUp,
+  Trash2,
 } from "lucide-react";
 import SplitText from "@/components/SplitText";
 import CountUp from "@/components/CountUp";
 import AnimatedContent from "@/components/AnimatedContent";
 import { formatRupiah } from "@/lib/utils";
 import type {
+  CustomerReview,
   Inquiry,
   InquiryStatus,
   MenuCategory,
@@ -29,6 +32,7 @@ interface AdminDashboardClientProps {
   initialOrders: Order[];
   initialMenu: MenuItem[];
   initialInquiries: Inquiry[];
+  initialReviews: CustomerReview[];
 }
 
 const ORDER_STATUS_BADGE: Record<OrderStatus, string> = {
@@ -43,11 +47,15 @@ export default function AdminDashboardClient({
   initialOrders,
   initialMenu,
   initialInquiries,
+  initialReviews,
 }: AdminDashboardClientProps) {
-  const [tab, setTab] = useState<"orders" | "menu" | "inquiries">("orders");
+  const [tab, setTab] = useState<"orders" | "menu" | "inquiries" | "reviews">(
+    "orders"
+  );
   const [orders, setOrders] = useState<Order[]>(initialOrders);
   const [menu, setMenu] = useState<MenuItem[]>(initialMenu);
   const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
+  const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
   const [refreshing, setRefreshing] = useState(false);
 
   // Add menu form state
@@ -66,19 +74,22 @@ export default function AdminDashboardClient({
   const refreshAll = async () => {
     setRefreshing(true);
     try {
-      const [oRes, mRes, iRes] = await Promise.all([
+      const [oRes, mRes, iRes, rRes] = await Promise.all([
         fetch("/api/orders"),
         fetch("/api/menu"),
         fetch("/api/inquiries"),
+        fetch("/api/reviews"),
       ]);
-      const [oData, mData, iData] = await Promise.all([
+      const [oData, mData, iData, rData] = await Promise.all([
         oRes.json(),
         mRes.json(),
         iRes.json(),
+        rRes.json(),
       ]);
       if (oData.orders) setOrders(oData.orders);
       if (mData.items) setMenu(mData.items);
       if (iData.inquiries) setInquiries(iData.inquiries);
+      if (rData.reviews) setReviews(rData.reviews);
     } finally {
       setRefreshing(false);
     }
@@ -152,19 +163,27 @@ export default function AdminDashboardClient({
     }
   };
 
+  const handleDeleteReview = async (id: string) => {
+    const res = await fetch(`/api/reviews/${id}`, { method: "DELETE" });
+    if (res.ok) {
+      setReviews((prev) => prev.filter((r) => r.id !== id));
+    }
+  };
+
   return (
     <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="type-label-lg uppercase tracking-widest text-primary">
-            Dashboard Operasional
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Dashboard Operasional · SQLite Database
           </span>
           <SplitText
             text="PANEL DAPUR GEPREK-IN AJA"
             tag="h1"
             splitType="words"
             effect="rise"
+            mask
             trigger="load"
             delay={45}
             textAlign="left"
@@ -175,10 +194,10 @@ export default function AdminDashboardClient({
           type="button"
           onClick={refreshAll}
           disabled={refreshing}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface type-label-lg uppercase hover:bg-primary transition-colors cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#141414] text-white text-xs font-semibold uppercase tracking-wider hover:bg-primary transition-colors cursor-pointer disabled:opacity-60"
         >
           <RefreshCw
-            className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`}
+            className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
           />
           <span>Muat Ulang Data</span>
         </button>
@@ -188,26 +207,28 @@ export default function AdminDashboardClient({
       <AnimatedContent
         trigger="mount"
         distance={30}
-        stagger={0.08}
+        duration={1.0}
+        ease="expo.out"
+        stagger={0.09}
         className="grid grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        <div className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
+        <div className="p-5 rounded-lg bg-white border border-outline-variant">
           <p className="text-xs font-semibold uppercase text-on-surface-variant">
             Total Pesanan
           </p>
           <p className="type-headline-lg text-on-surface mt-1">
-            <CountUp to={orders.length} mode="roll" duration={1.4} />
+            <CountUp to={orders.length} easing="expo" duration={1.4} />
           </p>
         </div>
-        <div className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
+        <div className="p-5 rounded-lg bg-white border border-outline-variant">
           <p className="text-xs font-semibold uppercase text-on-surface-variant">
             Menunggu Diproses
           </p>
           <p className="type-headline-lg text-primary mt-1">
-            <CountUp to={pendingOrders} mode="roll" duration={1.4} />
+            <CountUp to={pendingOrders} easing="expo" duration={1.4} />
           </p>
         </div>
-        <div className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
+        <div className="p-5 rounded-lg bg-white border border-outline-variant">
           <p className="text-xs font-semibold uppercase text-on-surface-variant flex items-center gap-1">
             <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
             Total Omzet
@@ -217,22 +238,27 @@ export default function AdminDashboardClient({
               to={totalRevenue}
               prefix="Rp "
               separator="."
+              easing="expo"
               duration={1.8}
             />
           </p>
         </div>
-        <div className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs">
+        <div className="p-5 rounded-lg bg-white border border-outline-variant">
           <p className="text-xs font-semibold uppercase text-on-surface-variant">
-            Pesan / Katering Baru
+            Komentar &amp; Pesan Baru
           </p>
           <p className="type-headline-lg text-secondary mt-1">
-            <CountUp to={newInquiries} mode="roll" duration={1.4} />
+            <CountUp
+              to={reviews.length + newInquiries}
+              easing="expo"
+              duration={1.4}
+            />
           </p>
         </div>
       </AnimatedContent>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-outline-variant/40 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-outline-variant pb-3">
         {[
           {
             id: "orders",
@@ -249,6 +275,11 @@ export default function AdminDashboardClient({
             label: `Pesan & Katering (${inquiries.length})`,
             icon: MessageSquare,
           },
+          {
+            id: "reviews",
+            label: `Komentar & Ulasan (${reviews.length})`,
+            icon: Star,
+          },
         ].map((item) => {
           const Icon = item.icon;
           return (
@@ -256,13 +287,13 @@ export default function AdminDashboardClient({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as typeof tab)}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full type-label-lg uppercase transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                 tab === item.id
-                  ? "bg-primary text-white shadow-sm"
-                  : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                  ? "bg-[#141414] text-white"
+                  : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{item.label}</span>
             </button>
           );
@@ -280,7 +311,7 @@ export default function AdminDashboardClient({
             orders.map((order) => (
               <div
                 key={order.id}
-                className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-xs space-y-3"
+                className="p-5 rounded-lg bg-white border border-outline-variant space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -300,7 +331,7 @@ export default function AdminDashboardClient({
                     onChange={(e) =>
                       updateOrderStatus(order.id, e.target.value as OrderStatus)
                     }
-                    className="px-3 py-1.5 rounded-lg bg-surface border border-outline-variant/60 text-xs font-semibold uppercase"
+                    className="px-3 py-1.5 rounded-md bg-surface-container-low border border-outline-variant text-xs font-semibold uppercase"
                   >
                     <option value="menunggu">Menunggu</option>
                     <option value="diproses">Diproses</option>
@@ -327,7 +358,7 @@ export default function AdminDashboardClient({
                       </p>
                     )}
                   </div>
-                  <div className="bg-surface-container-low rounded-lg p-3 space-y-1">
+                  <div className="bg-surface-container-low rounded-md p-3 space-y-1">
                     {order.items.map((it, idx) => (
                       <div key={idx} className="flex justify-between text-xs">
                         <span>
@@ -340,7 +371,7 @@ export default function AdminDashboardClient({
                         </span>
                       </div>
                     ))}
-                    <div className="pt-1.5 border-t border-outline-variant/40 flex justify-between font-bold text-primary">
+                    <div className="pt-1.5 border-t border-outline-variant flex justify-between font-bold text-primary">
                       <span>Total</span>
                       <span>{formatRupiah(order.total)}</span>
                     </div>
@@ -357,7 +388,7 @@ export default function AdminDashboardClient({
         <div className="space-y-6">
           <form
             onSubmit={handleAddMenu}
-            className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
+            className="p-5 rounded-lg bg-white border border-outline-variant grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
           >
             <div>
               <label className="text-xs font-semibold text-on-surface-variant">
@@ -369,7 +400,7 @@ export default function AdminDashboardClient({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Cth: Geprek Sambal Matah"
-                className="w-full mt-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant/60 text-sm"
+                className="w-full mt-1 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-sm"
               />
             </div>
             <div>
@@ -383,7 +414,7 @@ export default function AdminDashboardClient({
                 value={newPrice}
                 onChange={(e) => setNewPrice(e.target.value)}
                 placeholder="18000"
-                className="w-full mt-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant/60 text-sm"
+                className="w-full mt-1 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-sm"
               />
             </div>
             <div>
@@ -393,7 +424,7 @@ export default function AdminDashboardClient({
               <select
                 value={newCategory}
                 onChange={(e) => setNewCategory(e.target.value as MenuCategory)}
-                className="w-full mt-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant/60 text-sm"
+                className="w-full mt-1 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-sm"
               >
                 <option value="ayam-geprek">Ayam Geprek</option>
                 <option value="paket-hemat">Paket Hemat</option>
@@ -411,13 +442,13 @@ export default function AdminDashboardClient({
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Sambal matah segar khas Bali..."
-                className="w-full mt-1 px-3 py-2 rounded-lg bg-surface border border-outline-variant/60 text-sm"
+                className="w-full mt-1 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={addingMenu}
-              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-primary text-white text-xs font-bold uppercase hover:bg-primary-container cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-md bg-[#141414] text-white text-xs font-bold uppercase hover:bg-primary cursor-pointer disabled:opacity-60"
             >
               <Plus className="w-4 h-4" />
               <span>{addingMenu ? "Menyimpan..." : "Tambah Menu"}</span>
@@ -428,9 +459,9 @@ export default function AdminDashboardClient({
             {menu.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3.5 rounded-xl bg-surface-container-lowest border border-outline-variant/40"
+                className="flex items-center gap-3 p-3.5 rounded-lg bg-white border border-outline-variant"
               >
-                <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0">
+                <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0">
                   <Image
                     src={item.image}
                     alt={item.name}
@@ -483,7 +514,7 @@ export default function AdminDashboardClient({
           {inquiries.map((inq) => (
             <div
               key={inq.id}
-              className="p-5 rounded-xl bg-surface-container-lowest border border-outline-variant/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="p-5 rounded-lg bg-white border border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -508,7 +539,7 @@ export default function AdminDashboardClient({
                 onChange={(e) =>
                   updateInquiryStatus(inq.id, e.target.value as InquiryStatus)
                 }
-                className="px-3 py-2 rounded-lg bg-surface border border-outline-variant/60 text-xs font-semibold uppercase shrink-0"
+                className="px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-xs font-semibold uppercase shrink-0"
               >
                 <option value="baru">Baru</option>
                 <option value="dibalas">Sudah Dibalas</option>
@@ -516,6 +547,55 @@ export default function AdminDashboardClient({
               </select>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Tab 4: SQLite Reviews & Comments Moderation */}
+      {tab === "reviews" && (
+        <div className="space-y-3.5">
+          {reviews.length === 0 ? (
+            <p className="text-center py-12 text-on-surface-variant">
+              Belum ada komentar pelanggan.
+            </p>
+          ) : (
+            reviews.map((rev) => (
+              <div
+                key={rev.id}
+                className="p-5 rounded-lg bg-white border border-outline-variant flex items-start justify-between gap-4"
+              >
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-semibold text-sm text-on-surface">
+                      {rev.name}
+                    </span>
+                    <span className="text-xs text-on-surface-variant">
+                      · {rev.favoriteMenu}
+                    </span>
+                    <span className="inline-flex items-center gap-0.5 text-secondary-container">
+                      {Array.from({ length: rev.rating }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className="w-3.5 h-3.5 fill-current"
+                        />
+                      ))}
+                    </span>
+                  </div>
+                  <p className="text-sm text-on-surface-variant">
+                    &ldquo;{rev.comment}&rdquo;
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteReview(rev.id)}
+                  aria-label={`Hapus komentar ${rev.name}`}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-red-50 text-red-700 hover:bg-red-100 text-xs font-semibold cursor-pointer shrink-0"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Hapus</span>
+                </button>
+              </div>
+            ))
+          )}
         </div>
       )}
     </div>

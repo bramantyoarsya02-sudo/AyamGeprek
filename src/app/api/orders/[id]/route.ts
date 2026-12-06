@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { updateOrderStatus } from "@/lib/db";
 import type { OrderStatus } from "@/lib/types";
 
 const VALID_STATUSES: OrderStatus[] = [
@@ -26,8 +26,7 @@ export async function PATCH(
       );
     }
 
-    const db = await readDb();
-    const order = db.orders.find((o) => o.id === id);
+    const order = await updateOrderStatus(id, status);
     if (!order) {
       return NextResponse.json(
         { error: "Pesanan tidak ditemukan." },
@@ -35,8 +34,6 @@ export async function PATCH(
       );
     }
 
-    order.status = status;
-    await writeDb(db);
     return NextResponse.json({ order });
   } catch {
     return NextResponse.json(

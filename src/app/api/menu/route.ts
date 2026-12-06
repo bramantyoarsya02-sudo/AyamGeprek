@@ -1,34 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { createMenuItem, getMenuItems } from "@/lib/db";
 import type { MenuCategory, MenuItem } from "@/lib/types";
 
 export async function GET(request: NextRequest) {
-  const db = await readDb();
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category");
-  const featured = searchParams.get("featured");
-  const query = searchParams.get("q")?.trim().toLowerCase();
+  const featured = searchParams.get("featured") === "true";
+  const query = searchParams.get("q")?.trim();
 
-  let items = [...db.menu];
-
-  if (category && category !== "semua") {
-    items = items.filter((item) => item.category === category);
-  }
-
-  if (featured === "true") {
-    items = items
-      .filter((item) => item.featured)
-      .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
-  }
-
-  if (query) {
-    items = items.filter(
-      (item) =>
-        item.name.toLowerCase().includes(query) ||
-        item.description.toLowerCase().includes(query) ||
-        item.badge.toLowerCase().includes(query)
-    );
-  }
+  const items = await getMenuItems({
+    category,
+    featured,
+    query,
+  });
 
   return NextResponse.json({
     items,
@@ -64,19 +48,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const db = await readDb();
-    const slug = name
+    const baseSlug = name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
     const newItem: MenuItem = {
       id: `menu-${Date.now()}`,
-      slug,
+      slug: `${baseSlug}-${Date.now().toString().slice(-4)}`,
       name,
       description,
       price: Math.round(price),
       category,
-      badge: String(body.badge ?? (category === "minuman" ? "Segar" : "Level 1 – 5")),
+      badge: String(
+        body.badge ?? (category === "minuman" ? "Segar" : "Level 1 – 5")
+      ),
       badgeTone: category === "minuman" ? "fresh" : "spice",
       image: String(body.image || "/images/menu/original.jpg"),
       hasSpiceLevel: body.hasSpiceLevel ?? category !== "minuman",
@@ -86,13 +71,11 @@ export async function POST(request: NextRequest) {
       orderCount: 0,
     };
 
-    db.menu.push(newItem);
-    await writeDb(db);
-
-    return NextResponse.json({ item: newItem }, { status: 201 });
+    const created = await createMenuItem(newItem);
+    return NextResponse.json({ item: created }, { status: 201 });
   } catch {
     return NextResponse.json(
-      { error: "Gagal menambahkan menu baru." },
+      { error: "Gagal menambahkan menu baru ke database SQLite." },
       { status: 500 }
     );
   }

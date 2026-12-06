@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Play, X, ExternalLink, Clock } from "lucide-react";
+import { Play, X, ExternalLink, Clock, Star, Send, CheckCircle2 } from "lucide-react";
 import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import AnimatedContent from "@/components/AnimatedContent";
@@ -15,6 +15,7 @@ import { InstagramIcon, YouTubeIcon } from "@/components/BrandIcons";
 import { useCart } from "@/components/providers/CartContext";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import type {
+  CustomerReview,
   GalleryPhoto,
   KitchenArticle,
   MenuItem,
@@ -29,6 +30,7 @@ interface HomePageClientProps {
   articles: KitchenArticle[];
   gallery: GalleryPhoto[];
   stats: StoreStats;
+  initialReviews: CustomerReview[];
 }
 
 const HERO_SLIDES = [
@@ -65,6 +67,7 @@ export default function HomePageClient({
   articles,
   gallery,
   stats,
+  initialReviews,
 }: HomePageClientProps) {
   const { openCart, openMenuModal, setPromoCode, showToast } = useCart();
   const [slideIdx, setSlideIdx] = useState(0);
@@ -74,6 +77,50 @@ export default function HomePageClient({
     null
   );
   const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null);
+
+  // Live SQLite Reviews & Comments State
+  const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
+  const [revName, setRevName] = useState("");
+  const [revMenu, setRevMenu] = useState("Ayam Geprek Original");
+  const [revRating, setRevRating] = useState(5);
+  const [revComment, setRevComment] = useState("");
+  const [revSubmitting, setRevSubmitting] = useState(false);
+  const [revSuccess, setRevSuccess] = useState(false);
+  const [revError, setRevError] = useState<string | null>(null);
+
+  const handleReviewSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRevError(null);
+    setRevSubmitting(true);
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: revName,
+          favoriteMenu: revMenu,
+          rating: revRating,
+          comment: revComment,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setRevError(data.error || "Gagal menyimpan komentar.");
+        return;
+      }
+      setReviews((prev) => [data.review, ...prev]);
+      setRevName("");
+      setRevComment("");
+      setRevRating(5);
+      setRevSuccess(true);
+      showToast("Komentar kamu tersimpan di database!");
+      setTimeout(() => setRevSuccess(false), 3500);
+    } catch {
+      setRevError("Koneksi gagal. Silakan coba lagi.");
+    } finally {
+      setRevSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     if (paused) return;
@@ -551,6 +598,171 @@ export default function HomePageClient({
               </strong>
             </span>
           </a>
+        </div>
+      </section>
+
+      {/* 7. Komentar & Ulasan Pelanggan (Powered by SQLite) */}
+      <section
+        id="ulasan"
+        className="w-full py-16 lg:py-20 bg-surface-container-low border-t border-outline-variant"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-1.5">
+              <BlurText
+                text="Kata Pelanggan"
+                trigger="view"
+                blur={4}
+                distance={14}
+                delay={50}
+                stepDuration={0.38}
+                className="text-xs font-medium italic tracking-wide text-primary"
+              />
+              <SplitText
+                text="ULASAN & KOMENTAR"
+                tag="h2"
+                splitType="words"
+                effect="rise"
+                mask
+                trigger="view"
+                rootMargin="0px"
+                threshold={0.08}
+                delay={65}
+                duration={1.05}
+                ease="expo.out"
+                textAlign="left"
+                className="type-headline-lg uppercase text-on-surface block"
+              />
+            </div>
+
+            <AnimatedContent
+              distance={42}
+              scale={0.98}
+              duration={1.15}
+              ease="expo.out"
+              stagger={0.12}
+              threshold={0.07}
+              className="space-y-3.5"
+            >
+              {reviews.slice(0, 5).map((rev) => (
+                <div
+                  key={rev.id}
+                  className="rounded-lg p-5 bg-white border border-outline-variant/80"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div>
+                      <h3 className="font-semibold text-sm text-on-surface">
+                        {rev.name}
+                      </h3>
+                      <span className="text-xs text-on-surface-variant">
+                        Favorit: {rev.favoriteMenu}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-0.5 text-secondary-container">
+                      {Array.from({ length: rev.rating }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className="w-3.5 h-3.5 fill-current"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[13.5px] text-on-surface-variant leading-relaxed">
+                    &ldquo;{rev.comment}&rdquo;
+                  </p>
+                </div>
+              ))}
+            </AnimatedContent>
+          </div>
+
+          <AnimatedContent
+            distance={48}
+            scale={0.98}
+            duration={1.2}
+            ease="expo.out"
+            threshold={0.08}
+            className="lg:col-span-5 bg-white rounded-lg p-6 sm:p-7 border border-outline-variant"
+          >
+            <h3 className="type-headline-sm uppercase text-on-surface mb-1">
+              Tulis Komentar Kamu
+            </h3>
+            <p className="text-[13px] text-on-surface-variant mb-5">
+              Sudah coba Geprek-in Aja? Bagikan komentar &amp; rating kamu di
+              sini.
+            </p>
+            <form onSubmit={handleReviewSubmit} className="space-y-3.5">
+              <input
+                type="text"
+                required
+                value={revName}
+                onChange={(e) => setRevName(e.target.value)}
+                placeholder="Nama kamu *"
+                className="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414]"
+              />
+              <select
+                value={revMenu}
+                onChange={(e) => setRevMenu(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414]"
+              >
+                {allMenu.map((m) => (
+                  <option key={m.id} value={m.name}>
+                    {m.name}
+                  </option>
+                ))}
+              </select>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-on-surface-variant">
+                  Rating:
+                </span>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    aria-label={`Beri bintang ${star}`}
+                    onClick={() => setRevRating(star)}
+                    className="cursor-pointer"
+                  >
+                    <Star
+                      className={`w-4 h-4 ${
+                        star <= revRating
+                          ? "text-secondary-container fill-current"
+                          : "text-outline-variant"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <textarea
+                required
+                rows={3}
+                value={revComment}
+                onChange={(e) => setRevComment(e.target.value)}
+                placeholder="Tulis komentar atau ulasan rasa ayam gepreknya *"
+                className="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414]"
+              />
+              {revError && (
+                <p className="text-xs font-medium text-error bg-error-container px-3 py-2 rounded-md">
+                  {revError}
+                </p>
+              )}
+              {revSuccess && (
+                <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-2 rounded-md">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Komentar tersimpan di SQLite &amp; langsung tampil!
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={revSubmitting}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#141414] text-white text-xs font-semibold uppercase tracking-[0.12em] hover:bg-primary transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>
+                  {revSubmitting ? "Menyimpan..." : "Kirim Komentar"}
+                </span>
+              </button>
+            </form>
+          </AnimatedContent>
         </div>
       </section>
 

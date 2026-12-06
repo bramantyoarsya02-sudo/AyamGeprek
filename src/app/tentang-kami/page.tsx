@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { readDb } from "@/lib/db";
+import { getReviews, getStoreStats } from "@/lib/db";
+import { TEAM_MEMBERS } from "@/lib/static-content";
 import AboutPageClient from "@/components/pages/AboutPageClient";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const db = await readDb();
+  const [stats, reviews] = await Promise.all([getStoreStats(), getReviews()]);
   return (
     <AboutPageClient
-      stats={db.stats}
-      team={db.team}
-      initialReviews={db.reviews}
+      stats={stats}
+      team={TEAM_MEMBERS}
+      initialReviews={reviews}
     />
   );
 }

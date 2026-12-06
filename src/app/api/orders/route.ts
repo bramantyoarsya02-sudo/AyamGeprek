@@ -1,14 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import {
+  createOrder,
+  getMenuItems,
+  getNextOrderCode,
+  getOrders,
+} from "@/lib/db";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import type { Order, OrderItem } from "@/lib/types";
 import { formatRupiah } from "@/lib/utils";
 
 export async function GET() {
-  const db = await readDb();
-  const orders = [...db.orders].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  const orders = await getOrders();
   const totalRevenue = orders
     .filter((o) => o.status !== "dibatalkan")
     .reduce((sum, o) => sum + o.total, 0);
@@ -56,17 +58,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const db = await readDb();
+    const menuList = await getMenuItems();
     const validatedItems: OrderItem[] = [];
 
     for (const raw of rawItems) {
-      const menu = db.menu.find((m) => m.id === raw.menuId);
+      const menu = menuList.find((m) => m.id === raw.menuId);
       const qty = Number(raw.quantity);
       if (!menu || !menu.available || !Number.isInteger(qty) || qty < 1) {
         continue;
       }
       const spiceLevel = menu.hasSpiceLevel
-        ? Math.min(5, Math.max(1, Number(raw.spiceLevel) || menu.defaultSpiceLevel || 2))
+        ? Math.min(
+            5,
+            Math.max(1, Number(raw.spiceLevel) || menu.defaultSpiceLevel || 2)
+          )
         : undefined;
 
       validatedItems.push({
@@ -75,11 +80,12 @@ export async function POST(request: NextRequest) {
         price: menu.price,
         quantity: qty,
         spiceLevel,
-        note: typeof raw.note === "string" ? raw.note.trim().slice(0, 120) : undefined,
+        note:
+          typeof raw.note === "string"
+            ? raw.note.trim().slice(0, 120)
+            : undefined,
         image: menu.image,
       });
-
-      menu.orderCount += qty;
     }
 
     if (validatedItems.length === 0) {
@@ -100,7 +106,6 @@ export async function POST(request: NextRequest) {
 
     let deliveryFee = 0;
     if (deliveryType === "delivery") {
-      // Gratis ongkir area Pagelaran Ciomas min 2 porsi atau pakai kode GRATISONGKIR
       deliveryFee =
         totalPortions >= 2 || promoCode === "GRATISONGKIR" ? 0 : 6000;
     }
@@ -111,8 +116,7 @@ export async function POST(request: NextRequest) {
     }
 
     const total = Math.max(0, subtotal - discount + deliveryFee);
-    const seq = String(db.orders.length + 1).padStart(3, "0");
-    const orderCode = `GPK-2026-${seq}`;
+    const orderCode = await getNextOrderCode();
 
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
@@ -138,9 +142,7 @@ export async function POST(request: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    db.orders.unshift(newOrder);
-    db.stats.happyCustomers += 1;
-    await writeDb(db);
+    await createOrder(newOrder);
 
     const itemLines = validatedItems
       .map(

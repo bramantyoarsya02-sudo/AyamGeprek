@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readDb, writeDb } from "@/lib/db";
+import { createInquiry, getInquiries } from "@/lib/db";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import type { Inquiry, InquiryType } from "@/lib/types";
 
 export async function GET() {
-  const db = await readDb();
-  const inquiries = [...db.inquiries].sort(
-    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-  );
+  const inquiries = await getInquiries();
   return NextResponse.json({ inquiries, total: inquiries.length });
 }
 
@@ -21,7 +18,9 @@ export async function POST(request: NextRequest) {
       ? body.type
       : "pertanyaan") as InquiryType;
     const pax = body.pax ? Number(body.pax) : undefined;
-    const eventDate = body.eventDate ? String(body.eventDate).trim() : undefined;
+    const eventDate = body.eventDate
+      ? String(body.eventDate).trim()
+      : undefined;
 
     if (!name || !phone || !message) {
       return NextResponse.json(
@@ -30,7 +29,6 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const db = await readDb();
     const inquiry: Inquiry = {
       id: `inq-${Date.now()}`,
       name,
@@ -43,8 +41,7 @@ export async function POST(request: NextRequest) {
       createdAt: new Date().toISOString(),
     };
 
-    db.inquiries.unshift(inquiry);
-    await writeDb(db);
+    await createInquiry(inquiry);
 
     const waText = [
       `Halo *Geprek-in Aja Pagelaran Ciomas*!`,
