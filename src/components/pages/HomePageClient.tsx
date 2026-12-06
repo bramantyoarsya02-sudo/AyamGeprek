@@ -141,6 +141,15 @@ export default function HomePageClient({
     return () => clearInterval(timer);
   }, [paused]);
 
+  useEffect(() => {
+    if (!videoModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setVideoModalOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [videoModalOpen]);
+
   const currentSlide = HERO_SLIDES[slideIdx];
 
   const handlePromoClick = (promo: PromoBanner) => {
@@ -801,69 +810,74 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* Video Showcase Modal */}
+      {/* Real HD Video Player Modal */}
       {videoModalOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Video Dapur Geprek-in Aja"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+        >
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/85 backdrop-blur-sm"
             onClick={() => setVideoModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-2xl rounded-xl bg-[#111111] text-white overflow-hidden shadow-2xl border border-white/10">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-              <h3 className="text-sm font-semibold uppercase tracking-wider">
-                Dapur Geprek-in Aja Pagelaran Ciomas
-              </h3>
+          <div className="relative z-10 w-full max-w-4xl rounded-xl bg-[#0e0e0e] text-white overflow-hidden shadow-2xl border border-white/10">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em]">
+                  Video Dapur Geprek-in Aja Pagelaran Ciomas
+                </h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setVideoModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary cursor-pointer"
+                aria-label="Tutup Video"
+                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="relative aspect-video bg-black">
-              <Image
-                src="/images/video-teaser.jpg"
-                alt="Video Dapur Geprek-in Aja"
-                fill
-                sizes="(max-width: 768px) 100vw, 672px"
-                className="object-cover opacity-60"
-              />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center">
-                  <YouTubeIcon className="w-7 h-7 text-white" />
-                </div>
-                <div className="space-y-1 max-w-md">
-                  <h4 className="type-headline-md uppercase">
-                    Tonton Video Dapur &amp; Review Pedas Kami
-                  </h4>
-                  <p className="text-sm text-white/75">
-                    Kunjungi channel YouTube resmi{" "}
-                    <strong>{SITE_CONFIG.socials.youtubeHandle}</strong> atau
-                    TikTok <strong>{SITE_CONFIG.socials.tiktokHandle}</strong>.
-                  </p>
-                </div>
-                <div className="flex flex-wrap justify-center gap-3">
-                  <a
-                    href={SITE_CONFIG.socials.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary text-white text-xs font-semibold uppercase tracking-wider hover:bg-primary-container transition-colors"
-                  >
-                    <YouTubeIcon className="w-4 h-4" />
-                    <span>Buka YouTube</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <a
-                    href={SITE_CONFIG.socials.tiktok}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/30 text-white text-xs font-semibold uppercase tracking-wider hover:bg-white hover:text-[#141414] transition-colors"
-                  >
-                    <span>Lihat TikTok</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+
+            <div className="relative w-full aspect-video bg-black">
+              <video
+                src="/videos/geprekin-aja.mp4"
+                poster="/images/video-teaser.jpg"
+                controls
+                autoPlay
+                playsInline
+                preload="auto"
+                className="w-full h-full object-contain bg-black"
+              >
+                Browser Anda tidak mendukung pemutar video HTML5.
+              </video>
+            </div>
+
+            <div className="px-5 py-3 bg-[#111111] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-white/65">
+                Lihat video lainnya di media sosial resmi kami
+              </p>
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={SITE_CONFIG.socials.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-primary transition-colors"
+                >
+                  <YouTubeIcon className="w-3.5 h-3.5" />
+                  <span>YouTube</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-white hover:text-[#141414] transition-colors"
+                >
+                  <span>TikTok</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
             </div>
           </div>
