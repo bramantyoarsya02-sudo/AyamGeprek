@@ -1,0 +1,2 @@
+# AyamGeprek
+geprekinaja
