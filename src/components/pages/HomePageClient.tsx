@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Play, X, ExternalLink, Clock, Star, Send, CheckCircle2 } from "lucide-react";
+import { Play, X, Clock, Star, Send, CheckCircle2 } from "lucide-react";
 import SplitText from "@/components/SplitText";
 import BlurText from "@/components/BlurText";
 import AnimatedContent from "@/components/AnimatedContent";
@@ -12,7 +12,7 @@ import CountUp from "@/components/CountUp";
 import Magnet from "@/components/Magnet";
 import CircularGallery from "@/components/CircularGallery";
 import MenuCard from "@/components/MenuCard";
-import { InstagramIcon, YouTubeIcon } from "@/components/BrandIcons";
+import { InstagramIcon } from "@/components/BrandIcons";
 import { useCart } from "@/components/providers/CartContext";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/lib/site-config";
 import type {
@@ -73,7 +73,9 @@ export default function HomePageClient({
   const { openCart, openMenuModal, setPromoCode, showToast } = useCart();
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [videoModalOpen, setVideoModalOpen] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [hasStartedVideo, setHasStartedVideo] = useState(false);
   const [activeArticle, setActiveArticle] = useState<KitchenArticle | null>(
     null
   );
@@ -141,14 +143,12 @@ export default function HomePageClient({
     return () => clearInterval(timer);
   }, [paused]);
 
-  useEffect(() => {
-    if (!videoModalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setVideoModalOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [videoModalOpen]);
+  const handlePlayInlineVideo = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    setHasStartedVideo(true);
+    el.play().catch(() => {});
+  };
 
   const currentSlide = HERO_SLIDES[slideIdx];
 
@@ -410,41 +410,74 @@ export default function HomePageClient({
         </AnimatedContent>
       </section>
 
-      {/* 4. Full-Bleed Dark Video Teaser + Clean Animated Stats Strip */}
-      <section className="relative w-full min-h-[420px] lg:min-h-[500px] bg-[#0f0f0f] overflow-hidden flex flex-col justify-between">
-        <FadeContent
-          effect="fade"
-          duration={1.4}
-          ease="power2.out"
-          threshold={0.05}
-          className="absolute inset-0 w-full h-full"
-        >
-          <Image
-            src="/images/video-teaser.jpg"
-            alt="Dapur Crispy Geprek-in Aja Pagelaran Ciomas"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </FadeContent>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/80" />
+      {/* 4. Full-Bleed Inline Video Section + Clean Animated Stats Strip */}
+      <section className="relative w-full bg-[#0f0f0f] overflow-hidden flex flex-col">
+        {/* Inline Video Stage (plays directly in place, no popup!) */}
+        <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[540px] bg-black overflow-hidden">
+          <video
+            ref={videoRef}
+            src="/videos/geprekin-aja.mp4"
+            poster="/images/video-teaser.jpg"
+            controls={hasStartedVideo}
+            playsInline
+            loop
+            preload="metadata"
+            onPlay={() => {
+              setIsVideoPlaying(true);
+              setHasStartedVideo(true);
+            }}
+            onPause={() => setIsVideoPlaying(false)}
+            onEnded={() => setIsVideoPlaying(false)}
+            className="w-full h-full object-cover"
+          >
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
 
-        {/* Clean Minimal Outlined Play Circle (exact reference look, zero ping animation) */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-16 pb-10">
-          <Magnet padding={35} magnetStrength={6} scale={1.05}>
-            <button
-              type="button"
-              onClick={() => setVideoModalOpen(true)}
-              aria-label="Putar Video Dapur Geprek-in Aja"
-              className="w-16 h-16 rounded-full border border-white/80 bg-black/25 backdrop-blur-xs text-white flex items-center justify-center hover:bg-white hover:text-[#141414] transition-all duration-300 cursor-pointer"
+          {/* Crisp Thumbnail Poster before first play */}
+          <div
+            className={`absolute inset-0 transition-opacity duration-500 ${
+              hasStartedVideo ? "opacity-0 pointer-events-none" : "opacity-100"
+            }`}
+          >
+            <FadeContent
+              effect="fade"
+              duration={1.4}
+              ease="power2.out"
+              threshold={0.05}
+              className="absolute inset-0 w-full h-full"
             >
-              <Play className="w-6 h-6 fill-current ml-0.5" />
-            </button>
-          </Magnet>
+              <Image
+                src="/images/video-teaser.jpg"
+                alt="Dapur Crispy Geprek-in Aja Pagelaran Ciomas"
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </FadeContent>
+          </div>
+
+          {/* Subtle dark scrim & centered Play button when not playing */}
+          {!isVideoPlaying && (
+            <>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black/60" />
+              <div className="absolute inset-0 z-10 flex items-center justify-center">
+                <Magnet padding={35} magnetStrength={6} scale={1.05}>
+                  <button
+                    type="button"
+                    onClick={handlePlayInlineVideo}
+                    aria-label="Putar Video Dapur Geprek-in Aja"
+                    className="w-16 h-16 rounded-full border border-white/85 bg-black/30 backdrop-blur-xs text-white flex items-center justify-center hover:bg-white hover:text-[#141414] transition-all duration-300 cursor-pointer"
+                  >
+                    <Play className="w-6 h-6 fill-current ml-0.5" />
+                  </button>
+                </Magnet>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Clean Restrained Animated Stats Bar (React Bits CountUp) */}
-        <div className="relative z-10 border-t border-white/10 bg-black/45 backdrop-blur-xs">
+        <div className="relative z-10 border-t border-white/10 bg-[#0d0d0d]">
           <div className="max-w-5xl mx-auto px-6 lg:px-12 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
             <div>
               <div className="font-display text-3xl sm:text-4xl font-bold text-white leading-none">
@@ -809,80 +842,6 @@ export default function HomePageClient({
           </AnimatedContent>
         </div>
       </section>
-
-      {/* Real HD Video Player Modal */}
-      {videoModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Video Dapur Geprek-in Aja"
-          className="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
-        >
-          <div
-            className="fixed inset-0 bg-black/85 backdrop-blur-sm"
-            onClick={() => setVideoModalOpen(false)}
-          />
-          <div className="relative z-10 w-full max-w-4xl rounded-xl bg-[#0e0e0e] text-white overflow-hidden shadow-2xl border border-white/10">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-primary" />
-                <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em]">
-                  Video Dapur Geprek-in Aja Pagelaran Ciomas
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setVideoModalOpen(false)}
-                aria-label="Tutup Video"
-                className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="relative w-full aspect-video bg-black">
-              <video
-                src="/videos/geprekin-aja.mp4"
-                poster="/images/video-teaser.jpg"
-                controls
-                autoPlay
-                playsInline
-                preload="auto"
-                className="w-full h-full object-contain bg-black"
-              >
-                Browser Anda tidak mendukung pemutar video HTML5.
-              </video>
-            </div>
-
-            <div className="px-5 py-3 bg-[#111111] border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-white/65">
-                Lihat video lainnya di media sosial resmi kami
-              </p>
-              <div className="flex items-center gap-2.5">
-                <a
-                  href={SITE_CONFIG.socials.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-primary transition-colors"
-                >
-                  <YouTubeIcon className="w-3.5 h-3.5" />
-                  <span>YouTube</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-                <a
-                  href={SITE_CONFIG.socials.tiktok}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-[11px] font-semibold uppercase tracking-wider hover:bg-white hover:text-[#141414] transition-colors"
-                >
-                  <span>TikTok</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Article Reader Modal */}
       {activeArticle && (
