@@ -21,232 +21,218 @@ import type {
   StoreStats,
 } from "./types";
 
+const MENU_CATALOG_VERSION = 2;
+
 const SEED_MENU: MenuItem[] = [
   {
-    id: "menu-original",
-    slug: "ayam-geprek-original",
-    name: "Ayam Geprek Original",
+    id: "menu-paket-geprek-jumbo",
+    slug: "paket-geprek-jumbo",
+    name: "Paket Geprek Jumbo (1 Ayam Jumbo)",
     description:
-      "Ayam goreng tepung renyah digeprek dengan sambal bawang ulek segar.",
-    price: 15000,
-    category: "ayam-geprek",
+      "1 Ayam Jumbo crispy digeprek dengan sambal bawang ulek segar, nasi putih pulen, dan lalapan timun.",
+    price: 9044,
+    originalPrice: 21000,
+    category: "paket-hemat",
     badge: "Level 1 – 5",
     badgeTone: "spice",
-    image: "/images/menu/original.jpg",
+    image: "/images/menu/paket-geprek-jumbo.jpg",
     hasSpiceLevel: true,
     defaultSpiceLevel: 2,
     featured: true,
     featuredOrder: 1,
     available: true,
-    orderCount: 1420,
+    orderCount: 1840,
   },
   {
-    id: "menu-korek",
-    slug: "geprek-sambal-korek",
-    name: "Geprek Sambal Korek",
+    id: "menu-paket-crispy-jumbo",
+    slug: "paket-crispy-jumbo",
+    name: "Paket Crispy Jumbo (1 Ayam Jumbo)",
     description:
-      "Perpaduan ayam crispy dengan siraman sambal korek minyak panas yang pedas nendang.",
-    price: 16000,
-    category: "ayam-geprek",
-    badge: "Level 3 – 5",
-    badgeTone: "spice",
-    image: "/images/menu/korek.jpg",
+      "1 Ayam Jumbo goreng tepung ekstra kriuk dengan nasi putih hangat pulen dan cocolan saus spesial.",
+    price: 8040,
+    originalPrice: 19500,
+    category: "paket-hemat",
+    badge: "Hemat Jumbo",
+    badgeTone: "highlight",
+    image: "/images/menu/paket-crispy-jumbo.jpg",
     hasSpiceLevel: true,
-    defaultSpiceLevel: 4,
+    defaultSpiceLevel: 1,
     featured: true,
     featuredOrder: 2,
     available: true,
-    orderCount: 1185,
+    orderCount: 1620,
   },
   {
-    id: "menu-ijo",
-    slug: "geprek-sambal-ijo",
-    name: "Geprek Sambal Ijo",
+    id: "menu-geprek-hemat-berdua",
+    slug: "geprek-hemat-berdua",
+    name: "Geprek Hemat Berdua (2 Ayam Hemat)",
     description:
-      "Ayam geprek renyah dengan sambal cabai hijau ulek yang gurih dan harum.",
-    price: 16000,
-    category: "ayam-geprek",
-    badge: "Level 1 – 3",
+      "Paket hemat berdua berisi 2 Ayam Hemat renyah, nasi putih pulen, dan 2 cup sambal geprek ulek dadakan.",
+    price: 17745,
+    originalPrice: 26500,
+    category: "paket-hemat",
+    badge: "Level 1 – 5",
     badgeTone: "spice",
-    image: "/images/menu/ijo.jpg",
+    image: "/images/menu/geprek-hemat-berdua.jpg",
     hasSpiceLevel: true,
     defaultSpiceLevel: 2,
     featured: true,
     featuredOrder: 3,
     available: true,
-    orderCount: 890,
+    orderCount: 1410,
   },
   {
-    id: "menu-moza",
-    slug: "geprek-keju-mozarella",
-    name: "Geprek Keju Mozarella",
+    id: "menu-geprek-hemat-bertiga",
+    slug: "geprek-hemat-bertiga",
+    name: "Geprek Hemat Bertiga (3 Ayam Hemat)",
     description:
-      "Ayam geprek pedas berpadu dengan lelehan keju mozarella panggang yang lumer.",
-    price: 20000,
-    category: "ayam-geprek",
-    badge: "Favorit",
-    badgeTone: "highlight",
-    image: "/images/menu/moza.jpg",
+      "Paket hemat bertiga berisi 3 potong Ayam Hemat ekstra kriuk lengkap dengan 3 cup sambal bawang pedas.",
+    price: 24380,
+    originalPrice: 28500,
+    category: "paket-hemat",
+    badge: "Level 1 – 5",
+    badgeTone: "spice",
+    image: "/images/menu/geprek-hemat-bertiga.jpg",
     hasSpiceLevel: true,
     defaultSpiceLevel: 2,
     featured: true,
     featuredOrder: 4,
     available: true,
-    orderCount: 1310,
+    orderCount: 1190,
   },
   {
-    id: "menu-komplit",
-    slug: "paket-geprek-komplit",
-    name: "Paket Geprek Komplit",
+    id: "menu-geprek-rame",
+    slug: "geprek-rame-rame",
+    name: "Geprek Rame-Rame (2 Ayam Jumbo, 1 Ayam Hemat)",
     description:
-      "Nasi putih hangat + Ayam Geprek Crispy + Lalapan segar + Es Teh Manis Jumbo.",
-    price: 18000,
-    category: "paket-hemat",
-    badge: "Hemat",
-    badgeTone: "highlight",
-    image: "/images/menu/komplit.jpg",
+      "Porsi puas rame-rame berisi 2 Ayam Jumbo & 1 Ayam Hemat super crispy dengan 2 cup sambal geprek pedas.",
+    price: 27140,
+    originalPrice: 61500,
+    category: "ayam-geprek",
+    badge: "Level 1 – 5",
+    badgeTone: "spice",
+    image: "/images/menu/geprek-rame.jpg",
     hasSpiceLevel: true,
-    defaultSpiceLevel: 2,
+    defaultSpiceLevel: 3,
     featured: true,
     featuredOrder: 5,
     available: true,
-    orderCount: 1640,
+    orderCount: 1530,
   },
   {
-    id: "menu-kulit",
-    slug: "kulit-ayam-crispy",
-    name: "Kulit Ayam Crispy",
+    id: "menu-geprek-ijo-rame",
+    slug: "geprek-ijo-rame-rame",
+    name: "Geprek Ijo Rame-Rame",
     description:
-      "Kulit ayam goreng super renyah berpadu dengan sambal geprek pedas gurih.",
-    price: 12000,
-    category: "lauk-camilan",
-    badge: "Ekstra Renyah",
+      "Ayam geprek renyah porsi rame-rame berpadu 2 mangkuk Sambal Ijo resep Padang yang gurih dan harum.",
+    price: 27140,
+    originalPrice: 61500,
+    category: "ayam-geprek",
+    badge: "Sambal Ijo",
     badgeTone: "spice",
-    image: "/images/menu/kulit.jpg",
+    image: "/images/menu/geprek-ijo-rame.jpg",
     hasSpiceLevel: true,
     defaultSpiceLevel: 2,
     featured: true,
     featuredOrder: 6,
     available: true,
-    orderCount: 970,
+    orderCount: 1080,
   },
   {
-    id: "menu-bakar",
-    slug: "ayam-geprek-bakar",
-    name: "Ayam Geprek Bakar",
+    id: "menu-gangnam-rame",
+    slug: "gangnam-rame-rame",
+    name: "Gangnam Rame-Rame (2 Ayam Jumbo, 1 Ayam Hemat)",
     description:
-      "Ayam geprek panggang berbumbu kecap manis pedas dengan aroma smoky menggugah selera.",
-    price: 17000,
+      "2 Ayam Jumbo & 1 Ayam Hemat crispy berbalut Saus Gangnam pedas manis khas Geprek-in Aja yang bikin nagih.",
+    price: 31740,
+    originalPrice: 68500,
     category: "ayam-geprek",
-    badge: "Smoky Pedas",
-    badgeTone: "spice",
-    image: "/images/menu/bakar.jpg",
+    badge: "Saus Gangnam",
+    badgeTone: "highlight",
+    image: "/images/menu/gangnam-rame.jpg",
     hasSpiceLevel: true,
-    defaultSpiceLevel: 3,
+    defaultSpiceLevel: 2,
     featured: true,
     featuredOrder: 7,
     available: true,
-    orderCount: 745,
+    orderCount: 1350,
   },
   {
-    id: "menu-jamur",
-    slug: "jamur-crispy-geprek",
-    name: "Jamur Crispy Geprek",
+    id: "menu-teh-pucuk",
+    slug: "teh-pucuk",
+    name: "Teh Pucuk",
     description:
-      "Jamur tiram goreng tepung renyah dengan cocolan atau lumuran sambal pedas.",
-    price: 10000,
-    category: "lauk-camilan",
-    badge: "Camilan",
-    badgeTone: "spice",
-    image: "/images/menu/jamur.jpg",
-    hasSpiceLevel: true,
-    defaultSpiceLevel: 1,
+      "Teh Pucuk Harum dingin menyegarkan, pasangan pas untuk menemani pedasnya ayam geprek.",
+    price: 5900,
+    category: "minuman",
+    badge: "Segar",
+    badgeTone: "fresh",
+    image: "/images/menu/teh-pucuk.jpg",
+    hasSpiceLevel: false,
     featured: true,
     featuredOrder: 8,
     available: true,
-    orderCount: 620,
+    orderCount: 2240,
   },
   {
-    id: "menu-jumbo",
-    slug: "paket-geprek-jumbo",
-    name: "Paket Geprek Jumbo",
-    description:
-      "Porsi besar ayam geprek pilihan dengan nasi hangat, tahu, tempe, dan lalapan segar.",
-    price: 25000,
-    category: "paket-hemat",
-    badge: "Level 1 – 5",
-    badgeTone: "spice",
-    image: "/images/menu/jumbo.jpg",
-    hasSpiceLevel: true,
-    defaultSpiceLevel: 3,
-    featured: false,
-    available: true,
-    orderCount: 530,
-  },
-  {
-    id: "menu-tahu-tempe",
-    slug: "tahu-tempe-geprek",
-    name: "Tahu & Tempe Geprek",
-    description:
-      "Tahu dan tempe goreng tepung renyah yang digeprek dengan sambal ulek bawang.",
-    price: 10000,
+    id: "menu-sambal-geprek",
+    slug: "sambal-geprek",
+    name: "Sambal Geprek",
+    description: "Sambal Bawang Khas Geprekinaja",
+    price: 3900,
     category: "lauk-camilan",
-    badge: "Level 1 – 5",
+    badge: "Sambal Khas",
     badgeTone: "spice",
-    image: "/images/menu/tahu-tempe.jpg",
-    hasSpiceLevel: true,
-    defaultSpiceLevel: 2,
+    image: "/images/menu/sambal-geprek.jpg",
+    hasSpiceLevel: false,
     featured: false,
     available: true,
-    orderCount: 480,
+    orderCount: 1490,
   },
   {
-    id: "menu-nasi",
-    slug: "nasi-putih-hangat",
-    name: "Nasi Putih Hangat",
-    description:
-      "Nasi putih pulen dan hangat, pasangan wajib untuk setiap porsi ayam geprek.",
-    price: 5000,
+    id: "menu-sambal-ijo",
+    slug: "sambal-ijo",
+    name: "Sambal Ijo",
+    description: "1pcs Sambal Ijo Resep Padang",
+    price: 3900,
+    category: "lauk-camilan",
+    badge: "Resep Padang",
+    badgeTone: "spice",
+    image: "/images/menu/sambal-ijo.jpg",
+    hasSpiceLevel: false,
+    featured: false,
+    available: true,
+    orderCount: 980,
+  },
+  {
+    id: "menu-saus-gangnam",
+    slug: "saus-gangnam",
+    name: "Saus Gangnam",
+    description: "Saus gangnam khas geprekinaja",
+    price: 5900,
+    category: "lauk-camilan",
+    badge: "Saus Spesial",
+    badgeTone: "highlight",
+    image: "/images/menu/saus-gangnam.jpg",
+    hasSpiceLevel: false,
+    featured: false,
+    available: true,
+    orderCount: 1120,
+  },
+  {
+    id: "menu-nasi-putih",
+    slug: "nasi-putih",
+    name: "Nasi Putih",
+    description: "Nasi Pulen",
+    price: 5900,
     category: "lauk-camilan",
     badge: "Pelengkap",
     badgeTone: "neutral",
-    image: "/images/menu/nasi.jpg",
+    image: "/images/menu/nasi-putih.jpg",
     hasSpiceLevel: false,
     featured: false,
     available: true,
-    orderCount: 1850,
-  },
-  {
-    id: "menu-es-teh",
-    slug: "es-teh-manis-jumbo",
-    name: "Es Teh Manis Jumbo",
-    description:
-      "Teh manis dingin ukuran jumbo yang menyegarkan setelah makan pedas.",
-    price: 5000,
-    category: "minuman",
-    badge: "Segar",
-    badgeTone: "fresh",
-    image: "/images/menu/es-teh.jpg",
-    hasSpiceLevel: false,
-    featured: false,
-    available: true,
-    orderCount: 2140,
-  },
-  {
-    id: "menu-es-jeruk",
-    slug: "es-jeruk-segar",
-    name: "Es Jeruk Segar",
-    description:
-      "Perasan jeruk manis asli dengan es batu, kaya vitamin C dan menyegarkan.",
-    price: 7000,
-    category: "minuman",
-    badge: "Segar",
-    badgeTone: "fresh",
-    image: "/images/menu/es-jeruk.jpg",
-    hasSpiceLevel: false,
-    featured: false,
-    available: true,
-    orderCount: 890,
+    orderCount: 1960,
   },
 ];
 
@@ -255,27 +241,27 @@ const SEED_REVIEWS: CustomerReview[] = [
     id: "rev-1",
     name: "Nadia Rahmawati",
     rating: 5,
-    favoriteMenu: "Geprek Keju Mozarella",
+    favoriteMenu: "Gangnam Rame-Rame (2 Ayam Jumbo, 1 Ayam Hemat)",
     comment:
-      "Ayamnya beneran kriuk tahan lama, keju mozarellanya melimpah banget! Sambal level 3-nya pas pedas gurih.",
+      "Ayamnya beneran kriuk tahan lama, saus gangnamnya medok manis pedas pas banget buat makan rame-rame sekeluarga!",
     createdAt: "2026-11-25T14:20:00.000Z",
   },
   {
     id: "rev-2",
     name: "Fajar Nugroho",
     rating: 5,
-    favoriteMenu: "Geprek Sambal Korek",
+    favoriteMenu: "Paket Geprek Jumbo (1 Ayam Jumbo)",
     comment:
-      "Langganan tiap minggu di Pagelaran Ciomas. Level 5-nya bikin keringetan tapi nagih parah, harga ramah di kantong!",
+      "Langganan tiap minggu di Pagelaran Ciomas. Paket Geprek Jumbo harganya super hemat, sambal geprek level 5-nya bikin nagih parah!",
     createdAt: "2026-11-26T12:10:00.000Z",
   },
   {
     id: "rev-3",
     name: "Siti Aisyah",
     rating: 5,
-    favoriteMenu: "Paket Geprek Komplit",
+    favoriteMenu: "Geprek Ijo Rame-Rame",
     comment:
-      "Pesan 2 paket langsung gratis ongkir ke rumah, nyampe masih panas dan renyah. Es teh jumbonya mantap!",
+      "Pesan Geprek Ijo Rame-Rame sama Teh Pucuk langsung diantar hangat ke rumah, sambal ijo resep Padangnya wangi dan gurih banget!",
     createdAt: "2026-11-26T18:45:00.000Z",
   },
 ];
@@ -291,26 +277,25 @@ const SEED_ORDER: Order = {
   promoCode: "GRATISONGKIR",
   items: [
     {
-      menuId: "menu-komplit",
-      name: "Paket Geprek Komplit",
-      price: 18000,
+      menuId: "menu-paket-geprek-jumbo",
+      name: "Paket Geprek Jumbo (1 Ayam Jumbo)",
+      price: 9044,
       quantity: 2,
       spiceLevel: 3,
-      image: "/images/menu/komplit.jpg",
+      image: "/images/menu/paket-geprek-jumbo.jpg",
     },
     {
-      menuId: "menu-kulit",
-      name: "Kulit Ayam Crispy",
-      price: 12000,
-      quantity: 1,
-      spiceLevel: 2,
-      image: "/images/menu/kulit.jpg",
+      menuId: "menu-teh-pucuk",
+      name: "Teh Pucuk",
+      price: 5900,
+      quantity: 2,
+      image: "/images/menu/teh-pucuk.jpg",
     },
   ],
-  subtotal: 48000,
+  subtotal: 29888,
   deliveryFee: 0,
   discount: 0,
-  total: 48000,
+  total: 29888,
   status: "selesai",
   whatsappChannel: "cs1",
   createdAt: "2026-11-27T11:30:00.000Z",
@@ -324,7 +309,7 @@ const SEED_INQUIRY: Inquiry = {
   pax: 40,
   eventDate: "2026-12-05",
   message:
-    "Halo kak, mau tanya paket nasi box Paket Geprek Komplit untuk acara pengajian 40 porsi di Ciomas.",
+    "Halo kak, mau tanya paket nasi box Paket Geprek Jumbo untuk acara pengajian 40 porsi di Ciomas.",
   status: "baru",
   createdAt: "2026-11-27T09:15:00.000Z",
 };
@@ -371,6 +356,7 @@ async function ensureInitialized(): Promise<Client> {
           name TEXT NOT NULL,
           description TEXT NOT NULL,
           price INTEGER NOT NULL,
+          original_price INTEGER,
           category TEXT NOT NULL,
           badge TEXT NOT NULL,
           badge_tone TEXT NOT NULL,
@@ -440,24 +426,42 @@ async function ensureInitialized(): Promise<Client> {
         );
       `);
 
-      const countRes = await db.execute(
-        "SELECT COUNT(*) AS count FROM menu_items"
-      );
+      // Safe column migration for existing SQLite databases
+      try {
+        await db.execute(
+          "ALTER TABLE menu_items ADD COLUMN original_price INTEGER"
+        );
+      } catch {
+        // Column already exists
+      }
+
+      const [countRes, verRes] = await Promise.all([
+        db.execute("SELECT COUNT(*) AS count FROM menu_items"),
+        db.execute(
+          "SELECT value FROM store_meta WHERE key = 'menu_catalog_version'"
+        ),
+      ]);
       const count = Number(countRes.rows[0]?.count ?? 0);
+      const catalogVersion = Number(verRes.rows[0]?.value ?? 0);
 
       if (count === 0) {
-        const statements: Array<{ sql: string; args: (string | number | null)[] }> = [
+        const statements: Array<{
+          sql: string;
+          args: (string | number | null)[];
+        }> = [
           {
-            sql: "INSERT OR IGNORE INTO store_meta (key, value) VALUES (?, ?), (?, ?), (?, ?), (?, ?)",
+            sql: "INSERT OR IGNORE INTO store_meta (key, value) VALUES (?, ?), (?, ?), (?, ?), (?, ?), (?, ?)",
             args: [
               "menu_variants",
-              25,
+              12,
               "max_spice_level",
               5,
               "halal_percent",
               100,
               "happy_customers",
               5000,
+              "menu_catalog_version",
+              MENU_CATALOG_VERSION,
             ],
           },
         ];
@@ -465,14 +469,15 @@ async function ensureInitialized(): Promise<Client> {
         for (const item of SEED_MENU) {
           statements.push({
             sql: `INSERT OR IGNORE INTO menu_items
-              (id, slug, name, description, price, category, badge, badge_tone, image, has_spice_level, default_spice_level, featured, featured_order, available, order_count)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              (id, slug, name, description, price, original_price, category, badge, badge_tone, image, has_spice_level, default_spice_level, featured, featured_order, available, order_count)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             args: [
               item.id,
               item.slug,
               item.name,
               item.description,
               item.price,
+              item.originalPrice ?? null,
               item.category,
               item.badge,
               item.badgeTone,
@@ -559,6 +564,91 @@ async function ensureInitialized(): Promise<Client> {
         });
 
         await db.batch(statements, "write");
+      } else if (catalogVersion < MENU_CATALOG_VERSION) {
+        // Automatic catalog upgrade to official 12-menu lineup while keeping real customer orders/reviews intact!
+        const statements: Array<{
+          sql: string;
+          args: (string | number | null)[];
+        }> = [
+          { sql: "DELETE FROM menu_items", args: [] },
+          {
+            sql: "INSERT OR REPLACE INTO store_meta (key, value) VALUES (?, ?)",
+            args: ["menu_variants", 12],
+          },
+          {
+            sql: "INSERT OR REPLACE INTO store_meta (key, value) VALUES (?, ?)",
+            args: ["menu_catalog_version", MENU_CATALOG_VERSION],
+          },
+          // Refresh seeded order items & seeded reviews so they match the new official menu & photos
+          {
+            sql: "DELETE FROM order_items WHERE order_id = ?",
+            args: [SEED_ORDER.id],
+          },
+          {
+            sql: "UPDATE orders SET subtotal = ?, total = ? WHERE id = ?",
+            args: [SEED_ORDER.subtotal, SEED_ORDER.total, SEED_ORDER.id],
+          },
+        ];
+
+        for (const item of SEED_MENU) {
+          statements.push({
+            sql: `INSERT INTO menu_items
+              (id, slug, name, description, price, original_price, category, badge, badge_tone, image, has_spice_level, default_spice_level, featured, featured_order, available, order_count)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            args: [
+              item.id,
+              item.slug,
+              item.name,
+              item.description,
+              item.price,
+              item.originalPrice ?? null,
+              item.category,
+              item.badge,
+              item.badgeTone,
+              item.image,
+              item.hasSpiceLevel ? 1 : 0,
+              item.defaultSpiceLevel ?? null,
+              item.featured ? 1 : 0,
+              item.featuredOrder ?? null,
+              item.available ? 1 : 0,
+              item.orderCount,
+            ],
+          });
+        }
+
+        for (const oi of SEED_ORDER.items) {
+          statements.push({
+            sql: `INSERT INTO order_items (order_id, menu_id, name, price, quantity, spice_level, note, image)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            args: [
+              SEED_ORDER.id,
+              oi.menuId,
+              oi.name,
+              oi.price,
+              oi.quantity,
+              oi.spiceLevel ?? null,
+              oi.note ?? null,
+              oi.image,
+            ],
+          });
+        }
+
+        for (const rev of SEED_REVIEWS) {
+          statements.push({
+            sql: `INSERT OR REPLACE INTO reviews (id, name, rating, favorite_menu, comment, created_at)
+              VALUES (?, ?, ?, ?, ?, ?)`,
+            args: [
+              rev.id,
+              rev.name,
+              rev.rating,
+              rev.favoriteMenu,
+              rev.comment,
+              rev.createdAt,
+            ],
+          });
+        }
+
+        await db.batch(statements, "write");
       }
     })();
   }
@@ -573,6 +663,10 @@ function mapMenuRow(row: Row): MenuItem {
     name: String(row.name),
     description: String(row.description),
     price: Number(row.price),
+    originalPrice:
+      row.original_price !== null && row.original_price !== undefined
+        ? Number(row.original_price)
+        : undefined,
     category: String(row.category) as MenuCategory,
     badge: String(row.badge),
     badgeTone: String(row.badge_tone) as MenuItem["badgeTone"],
@@ -669,14 +763,15 @@ export async function createMenuItem(item: MenuItem): Promise<MenuItem> {
   const db = await ensureInitialized();
   await db.execute({
     sql: `INSERT INTO menu_items
-      (id, slug, name, description, price, category, badge, badge_tone, image, has_spice_level, default_spice_level, featured, featured_order, available, order_count)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      (id, slug, name, description, price, original_price, category, badge, badge_tone, image, has_spice_level, default_spice_level, featured, featured_order, available, order_count)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       item.id,
       item.slug,
       item.name,
       item.description,
       item.price,
+      item.originalPrice ?? null,
       item.category,
       item.badge,
       item.badgeTone,
@@ -959,7 +1054,7 @@ export async function getStoreStats(): Promise<StoreStats> {
     map.set(String(row.key), Number(row.value));
   }
   return {
-    menuVariants: map.get("menu_variants") ?? 25,
+    menuVariants: map.get("menu_variants") ?? 12,
     maxSpiceLevel: map.get("max_spice_level") ?? 5,
     halalPercent: map.get("halal_percent") ?? 100,
     happyCustomers: map.get("happy_customers") ?? 5000,

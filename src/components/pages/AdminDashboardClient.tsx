@@ -426,9 +426,9 @@ export default function AdminDashboardClient({
                 onChange={(e) => setNewCategory(e.target.value as MenuCategory)}
                 className="w-full mt-1 px-3 py-2 rounded-md bg-surface-container-low border border-outline-variant text-sm"
               >
-                <option value="ayam-geprek">Ayam Geprek</option>
+                <option value="ayam-geprek">Rame-Rame / Ayam Geprek</option>
                 <option value="paket-hemat">Paket Hemat</option>
-                <option value="lauk-camilan">Lauk &amp; Camilan</option>
+                <option value="lauk-camilan">Sambal &amp; Pelengkap</option>
                 <option value="minuman">Minuman</option>
               </select>
             </div>
@@ -461,12 +461,12 @@ export default function AdminDashboardClient({
                 key={item.id}
                 className="flex items-center gap-3 p-3.5 rounded-lg bg-white border border-outline-variant"
               >
-                <div className="relative w-16 h-16 rounded-md overflow-hidden shrink-0">
+                <div className="relative w-20 h-[60px] rounded-md overflow-hidden shrink-0">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
-                    sizes="64px"
+                    sizes="80px"
                     className="object-cover"
                   />
                 </div>
@@ -474,9 +474,16 @@ export default function AdminDashboardClient({
                   <h4 className="font-bold text-sm text-on-surface truncate">
                     {item.name}
                   </h4>
-                  <p className="text-xs text-primary font-bold">
-                    {formatRupiah(item.price)}
-                  </p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs text-primary font-bold tabular-nums">
+                      {formatRupiah(item.price)}
+                    </p>
+                    {item.originalPrice && item.originalPrice > item.price && (
+                      <span className="text-[11px] text-on-surface-variant/65 line-through tabular-nums">
+                        {formatRupiah(item.originalPrice)}
+                      </span>
+                    )}
+                  </div>
                   <p className="text-[11px] text-on-surface-variant">
                     Terjual: {item.orderCount} porsi
                   </p>

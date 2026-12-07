@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     const name = String(body.name ?? "").trim();
     const comment = String(body.comment ?? "").trim();
     const favoriteMenu = String(
-      body.favoriteMenu ?? "Ayam Geprek Original"
+      body.favoriteMenu ?? "Paket Geprek Jumbo (1 Ayam Jumbo)"
     ).trim();
     const rating = Math.min(5, Math.max(1, Number(body.rating) || 5));
 

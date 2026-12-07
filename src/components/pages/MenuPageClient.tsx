@@ -17,9 +17,9 @@ interface MenuPageClientProps {
 
 const CATEGORIES: { id: "semua" | MenuCategory; label: string }[] = [
   { id: "semua", label: "Semua" },
-  { id: "ayam-geprek", label: "Ayam Geprek" },
   { id: "paket-hemat", label: "Paket Hemat" },
-  { id: "lauk-camilan", label: "Lauk & Camilan" },
+  { id: "ayam-geprek", label: "Rame-Rame" },
+  { id: "lauk-camilan", label: "Sambal & Pelengkap" },
   { id: "minuman", label: "Minuman" },
 ];
 
@@ -109,7 +109,7 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Cari menu..."
+                placeholder="Cari paket jumbo, rame-rame, sambal ijo..."
                 className="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414] transition-colors"
               />
             </div>

@@ -31,6 +31,11 @@ export default function MenuDetailModal() {
   if (!selectedMenuForModal) return null;
 
   const item = selectedMenuForModal;
+  const hasPromo =
+    typeof item.originalPrice === "number" && item.originalPrice > item.price;
+  const discountPercent = hasPromo
+    ? Math.ceil(((item.originalPrice! - item.price) / item.originalPrice!) * 100)
+    : null;
 
   const handleAdd = () => {
     addItem(item, {
@@ -58,15 +63,15 @@ export default function MenuDetailModal() {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="relative w-full h-60 bg-surface-container">
+        <div className="relative w-full aspect-[4/3] max-h-[300px] bg-surface-container">
           <Image
             src={item.image}
             alt={item.name}
             fill
             sizes="(max-width: 768px) 100vw, 520px"
-            className="object-cover"
+            className="object-cover object-center"
           />
-          <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-secondary-fixed text-primary type-label-sm uppercase shadow">
+          <span className="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-white/92 backdrop-blur-xs text-primary type-label-sm uppercase shadow">
             {item.badge}
           </span>
         </div>
@@ -74,12 +79,24 @@ export default function MenuDetailModal() {
         <div className="p-6 space-y-5">
           <div>
             <div className="flex items-start justify-between gap-3">
-              <h3 className="type-headline-md uppercase text-on-surface">
+              <h3 className="type-headline-md uppercase text-on-surface leading-tight">
                 {item.name}
               </h3>
-              <span className="type-title-lg text-primary whitespace-nowrap">
-                {formatRupiah(item.price)}
-              </span>
+              <div className="flex flex-col items-end shrink-0">
+                <span className="type-title-lg text-primary whitespace-nowrap tabular-nums">
+                  {formatRupiah(item.price)}
+                </span>
+                {hasPromo && (
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <span className="text-xs text-on-surface-variant/70 line-through tabular-nums">
+                      {formatRupiah(item.originalPrice!)}
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold leading-none tabular-nums">
+                      -{discountPercent}%
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
             <p className="type-body-md text-on-surface-variant mt-1.5">
               {item.description}

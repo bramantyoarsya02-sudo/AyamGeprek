@@ -254,12 +254,12 @@ export default function CartDrawer() {
                     key={item.key}
                     className="flex gap-3 p-3 rounded-xl bg-surface-container-lowest shadow-xs border border-outline-variant/30"
                   >
-                    <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+                    <div className="relative w-20 h-[60px] rounded-lg overflow-hidden shrink-0 bg-surface-container">
                       <Image
                         src={item.image}
                         alt={item.name}
                         fill
-                        sizes="64px"
+                        sizes="80px"
                         className="object-cover"
                       />
                     </div>

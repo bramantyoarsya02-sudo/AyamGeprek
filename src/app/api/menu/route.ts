@@ -58,12 +58,16 @@ export async function POST(request: NextRequest) {
       name,
       description,
       price: Math.round(price),
+      originalPrice:
+        typeof body.originalPrice === "number" && body.originalPrice > price
+          ? Math.round(body.originalPrice)
+          : undefined,
       category,
       badge: String(
         body.badge ?? (category === "minuman" ? "Segar" : "Level 1 – 5")
       ),
       badgeTone: category === "minuman" ? "fresh" : "spice",
-      image: String(body.image || "/images/menu/original.jpg"),
+      image: String(body.image || "/images/menu/paket-geprek-jumbo.jpg"),
       hasSpiceLevel: body.hasSpiceLevel ?? category !== "minuman",
       defaultSpiceLevel: category === "minuman" ? undefined : 2,
       featured: Boolean(body.featured),

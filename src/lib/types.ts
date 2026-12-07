@@ -10,6 +10,7 @@ export interface MenuItem {
   name: string;
   description: string;
   price: number;
+  originalPrice?: number;
   category: MenuCategory;
   badge: string;
   badgeTone: "spice" | "highlight" | "neutral" | "fresh";

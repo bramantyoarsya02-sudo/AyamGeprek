@@ -25,7 +25,9 @@ export default function AboutPageClient({
 }: AboutPageClientProps) {
   const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
   const [name, setName] = useState("");
-  const [favoriteMenu, setFavoriteMenu] = useState("Ayam Geprek Original");
+  const [favoriteMenu, setFavoriteMenu] = useState(
+    "Paket Geprek Jumbo (1 Ayam Jumbo)"
+  );
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -446,12 +448,14 @@ export default function AboutPageClient({
                 onChange={(e) => setFavoriteMenu(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-md bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414]"
               >
-                <option>Ayam Geprek Original</option>
-                <option>Geprek Sambal Korek</option>
-                <option>Geprek Sambal Ijo</option>
-                <option>Geprek Keju Mozarella</option>
-                <option>Paket Geprek Komplit</option>
-                <option>Ayam Geprek Bakar</option>
+                <option>Paket Geprek Jumbo (1 Ayam Jumbo)</option>
+                <option>Paket Crispy Jumbo (1 Ayam Jumbo)</option>
+                <option>Geprek Hemat Berdua (2 Ayam Hemat)</option>
+                <option>Geprek Hemat Bertiga (3 Ayam Hemat)</option>
+                <option>Geprek Rame-Rame (2 Ayam Jumbo, 1 Ayam Hemat)</option>
+                <option>Geprek Ijo Rame-Rame</option>
+                <option>Gangnam Rame-Rame (2 Ayam Jumbo, 1 Ayam Hemat)</option>
+                <option>Teh Pucuk</option>
               </select>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-medium text-on-surface-variant">

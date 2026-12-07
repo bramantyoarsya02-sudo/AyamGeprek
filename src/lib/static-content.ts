@@ -8,24 +8,24 @@ import type {
 export const PROMO_BANNERS: PromoBanner[] = [
   {
     id: "promo-weekend",
-    badge: "Akhir Pekan",
+    badge: "Hemat Hingga 59%",
     badgeColor: "secondary",
-    title: "Promo Hemat Akhir Pekan Diskon 20%",
+    title: "Paket Crispy & Geprek Jumbo Mulai Rp 8.040",
     description:
-      "Berlaku setiap Sabtu & Minggu untuk pembelian langsung di outlet Pagelaran atau gunakan kode AKHIRPEKAN20.",
+      "Nikmati 1 Ayam Jumbo crispy lengkap nasi pulen dengan harga promo spesial langsung dari dapur kami.",
     image: "/images/promos/weekend.jpg",
     promoCode: "AKHIRPEKAN20",
-    ctaLabel: "Pakai Promo",
+    ctaLabel: "Pesan Promo",
   },
   {
     id: "promo-komplit",
-    badge: "Paket Kenyang",
+    badge: "Porsi Rame-Rame",
     badgeColor: "primary",
-    title: "Paket Geprek Komplit + Es Teh Rp 18.000",
+    title: "Geprek & Gangnam Rame-Rame Hemat 56%",
     description:
-      "Nasi hangat, ayam geprek crispy, lalapan segar, dan es teh manis jumbo.",
+      "2 Ayam Jumbo + 1 Ayam Hemat lengkap sambal bawang, sambal ijo Padang, atau saus gangnam mulai Rp 27.140.",
     image: "/images/promos/komplit.jpg",
-    promoCode: "KOMPLIT18",
+    promoCode: "RAMERAME",
     ctaLabel: "Pesan Paket",
   },
   {
