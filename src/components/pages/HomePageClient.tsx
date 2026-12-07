@@ -11,6 +11,7 @@ import FadeContent from "@/components/FadeContent";
 import CountUp from "@/components/CountUp";
 import Magnet from "@/components/Magnet";
 import CircularGallery from "@/components/CircularGallery";
+import FlexCarousel, { type FlexCarouselItem } from "@/components/FlexCarousel";
 import MenuCard from "@/components/MenuCard";
 import { InstagramIcon, YouTubeIcon } from "@/components/BrandIcons";
 import { useCart } from "@/components/providers/CartContext";
@@ -49,7 +50,7 @@ const HERO_SLIDES = [
     title: "PAKET GEPREK & CRISPY JUMBO MULAI RP 8.040",
     subtitle:
       "1 Ayam Jumbo ekstra kriuk lengkap nasi pulen dan sambal ulek dadakan, atau pilih paket hemat berdua hingga rame-rame.",
-    image: "/images/promos/komplit.jpg",
+    image: "/images/hero-spesialis.jpg",
   },
   {
     id: "slide-3",
@@ -61,8 +62,52 @@ const HERO_SLIDES = [
   },
 ];
 
+const OFFICIAL_PROMO_CAROUSEL: FlexCarouselItem[] = [
+  {
+    src: "/images/official/geprek-rame-rame.jpg",
+    alt: "Poster Promo Geprek Rame-Rame Hemat hingga 53%",
+    title: "Geprek Rame-Rame",
+    subtitle: "Ayam Jumbo & Sambal Nikmat · Hemat hingga 53%",
+  },
+  {
+    src: "/images/official/sepaket-lebih-hemat.jpg",
+    alt: "Poster Promo Sepaket Lebih Hemat Geprek-in Aja",
+    title: "Sepaket Lebih Hemat",
+    subtitle: "Paket Geprek, Gangnam & Crispy + Minum mulai 12K",
+  },
+  {
+    src: "/images/official/spesialis-ayam-geprek.jpg",
+    alt: "Banner Resmi Spesialis Ayam Geprek — Crispy, Gangnam, Geprek",
+    title: "Spesialis Ayam Geprek",
+    subtitle: "Ayam Crispy · Gangnam Chicken · Ayam Geprek",
+  },
+  {
+    src: "/images/official/geprekinaja-wrapped.jpg",
+    alt: "Poster Geprekinaja Wrapped 4 Menu Terfavorit",
+    title: "Geprekinaja Wrapped",
+    subtitle: "4 Varian Terfavorit Pelanggan Setia Kami",
+  },
+  {
+    src: "/images/official/grand-opening.jpg",
+    alt: "Poster Promo Spesial Grand Opening Rp 6.900",
+    title: "Promo Spesial Geprek-in Aja",
+    subtitle: "Harga Ramah di Kantong · @geprekin.chicken",
+  },
+  {
+    src: "/images/official/keluarga-cemara.jpg",
+    alt: "Poster Kampanye Keluarga Cemara Geprek-in Aja",
+    title: "Keluarga Cemara",
+    subtitle: "Momen Makan Bareng Keluarga Makin Hangat",
+  },
+  {
+    src: "/images/official/kata-mereka.jpg",
+    alt: "Poster Testimoni Kata Mereka tentang Geprek-in Aja",
+    title: "Kata Mereka?",
+    subtitle: "Testimoni Asli Pelanggan Geprek-in Aja",
+  },
+];
+
 export default function HomePageClient({
-  promos,
   featuredMenu,
   allMenu,
   articles,
@@ -70,7 +115,7 @@ export default function HomePageClient({
   stats,
   initialReviews,
 }: HomePageClientProps) {
-  const { openCart, openMenuModal, setPromoCode, showToast } = useCart();
+  const { showToast } = useCart();
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
@@ -153,26 +198,6 @@ export default function HomePageClient({
   }, [videoModalOpen]);
 
   const currentSlide = HERO_SLIDES[slideIdx];
-
-  const handlePromoClick = (promo: PromoBanner) => {
-    if (promo.promoCode === "RAMERAME") {
-      const rame = allMenu.find((m) => m.id === "menu-geprek-rame");
-      if (rame) {
-        openMenuModal(rame);
-        return;
-      }
-    }
-    if (promo.id === "promo-weekend") {
-      const jumbo = allMenu.find((m) => m.id === "menu-paket-geprek-jumbo");
-      if (jumbo) {
-        openMenuModal(jumbo);
-        return;
-      }
-    }
-    setPromoCode(promo.promoCode);
-    showToast(`Kode promo ${promo.promoCode} siap digunakan di keranjang.`);
-    openCart();
-  };
 
   return (
     <div className="flex flex-col w-full overflow-x-clip bg-white">
@@ -298,54 +323,64 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 2. Promo Banners (Clean 3-Column Square Grid — silky organic scroll glide) */}
-      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-14 lg:py-16">
-        <AnimatedContent
-          distance={52}
-          scale={0.97}
-          duration={1.25}
-          ease="expo.out"
-          stagger={0.16}
-          threshold={0.08}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+      {/* 2. Promo & Sorotan Resmi — React Bits FlexCarousel (Liquid Glass Infinite Carousel) */}
+      <section className="w-full py-12 lg:py-16 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-3 space-y-1.5">
+          <BlurText
+            text="Promo &amp; Sorotan Resmi"
+            trigger="view"
+            blur={4}
+            distance={14}
+            delay={50}
+            stepDuration={0.38}
+            className="text-xs font-medium italic tracking-wide text-primary justify-center"
+          />
+          <SplitText
+            text="SPESIAL DARI GEPREK-IN AJA"
+            tag="h2"
+            splitType="words"
+            effect="rise"
+            mask
+            trigger="view"
+            rootMargin="0px"
+            threshold={0.08}
+            delay={65}
+            duration={1.05}
+            ease="expo.out"
+            className="type-headline-lg uppercase text-on-surface block"
+          />
+          <p className="text-xs text-on-surface-variant">
+            Geser ke samping atau klik poster untuk memperbesar detail promo
+          </p>
+        </div>
+
+        <FadeContent
+          effect="fade"
+          duration={1.2}
+          ease="power3.out"
+          threshold={0.06}
+          className="relative w-full h-[460px] sm:h-[540px] lg:h-[600px] text-on-surface"
         >
-          {promos.map((promo) => (
-            <div
-              key={promo.id}
-              onClick={() => handlePromoClick(promo)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handlePromoClick(promo);
-                }
-              }}
-              className="group relative rounded-md overflow-hidden bg-[#141414] cursor-pointer"
-            >
-              <div className="relative w-full aspect-square overflow-hidden">
-                <Image
-                  src={promo.image}
-                  alt={promo.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/30 to-transparent flex flex-col justify-end p-6">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-secondary-container mb-1.5">
-                  {promo.badge}
-                </span>
-                <h2 className="type-headline-md uppercase text-white leading-tight">
-                  {promo.title}
-                </h2>
-                <p className="text-[13px] text-white/75 mt-1.5 line-clamp-2">
-                  {promo.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </AnimatedContent>
+          <FlexCarousel
+            items={OFFICIAL_PROMO_CAROUSEL}
+            preset="liquid"
+            intro="rise"
+            fit="natural"
+            cardHeight={0.66}
+            gap={22}
+            radius={14}
+            bend={0.26}
+            reach={0.34}
+            dispersion={0.32}
+            liquid={0.35}
+            squeeze={0.14}
+            focusOnClick
+            autoplay
+            interval={4.2}
+            captions
+            captureWheel={false}
+          />
+        </FadeContent>
       </section>
 
       {/* 3. Menu Favorit (Borderless Clean 4x2 Editorial Grid like Reference!) */}
@@ -623,7 +658,7 @@ export default function HomePageClient({
             scrollSpeed={1.8}
             scrollEase={0.045}
             itemSize={0.96}
-            itemAspect={1.05}
+            itemAspect={0.82}
             gap={0.22}
             wave={0.65}
             fadeEdges={0.14}
