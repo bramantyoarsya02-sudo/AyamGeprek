@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import { CartProvider } from "@/components/providers/CartContext";
 import SiteShell from "@/components/layout/SiteShell";
@@ -17,6 +17,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "Geprek-in Aja — Ayam Geprek Renyah & Sambal Juara di Pagelaran Ciomas",

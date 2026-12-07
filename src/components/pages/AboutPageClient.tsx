@@ -60,17 +60,17 @@ export default function AboutPageClient({
   return (
     <div className="flex flex-col w-full overflow-x-clip bg-white">
       {/* 1. Editorial Story Section */}
-      <section className="w-full py-14 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section className="w-full py-10 sm:py-14 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Overlapping 2-Image Stack */}
-          <div className="lg:col-span-6 relative pb-8 lg:pb-12">
+          <div className="lg:col-span-6 relative pb-4 sm:pb-8 lg:pb-12">
             <AnimatedContent
               distance={50}
               scale={0.97}
               duration={1.3}
               ease="expo.out"
               trigger="mount"
-              className="w-11/12 aspect-[4/3] rounded-md overflow-hidden shadow-lg bg-surface-container-low relative"
+              className="w-[92%] sm:w-11/12 aspect-[4/3] rounded-md overflow-hidden shadow-lg bg-surface-container-low relative"
             >
               <Image
                 src="/images/about-main.jpg"
@@ -89,7 +89,7 @@ export default function AboutPageClient({
               ease="expo.out"
               delay={0.28}
               trigger="mount"
-              className="w-3/4 aspect-[16/10] rounded-md overflow-hidden shadow-xl bg-surface-container -mt-20 ml-auto relative z-10 ring-4 ring-white"
+              className="w-[78%] sm:w-3/4 aspect-[16/10] rounded-md overflow-hidden shadow-xl bg-surface-container -mt-10 sm:-mt-16 lg:-mt-20 ml-auto relative z-10 ring-4 ring-white"
             >
               <Image
                 src="/images/about-fry.jpg"
@@ -182,7 +182,7 @@ export default function AboutPageClient({
       </section>
 
       {/* 2. Clean Dark Animated Stats Banner (Fixed/Parallax Window + React Bits CountUp) */}
-      <section className="relative w-full py-24 lg:py-32 min-h-[340px] lg:min-h-[390px] flex items-center overflow-hidden bg-[#120c08] text-white">
+      <section className="relative w-full py-16 sm:py-24 lg:py-32 min-h-[280px] sm:min-h-[340px] lg:min-h-[390px] flex items-center overflow-hidden bg-[#120c08] text-white">
         <ParallaxBackdrop
           mode="fixed-window"
           imageUrl="/images/stats-bg.jpg"
@@ -191,17 +191,17 @@ export default function AboutPageClient({
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/42 to-black/55 shadow-[inset_0_14px_28px_rgba(0,0,0,0.42),inset_0_-14px_28px_rgba(0,0,0,0.42)] pointer-events-none" />
 
-        <div className="relative z-10 max-w-6xl mx-auto w-full px-6 lg:px-12 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+        <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-12 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
           <AnimatedContent
             distance={40}
             duration={1.15}
             ease="expo.out"
             stagger={0.14}
             threshold={0.1}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-12 text-center"
           >
             <div className="space-y-1.5">
-              <div className="type-display-xl text-white">
+              <div className="type-display-xl text-white whitespace-nowrap">
                 <CountUp
                   to={stats.menuVariants}
                   suffix="+"
@@ -209,13 +209,13 @@ export default function AboutPageClient({
                   duration={1.9}
                 />
               </div>
-              <div className="text-xs font-medium text-white/70 uppercase tracking-[0.16em]">
+              <div className="text-[11px] sm:text-xs font-medium text-white/75 uppercase tracking-[0.14em] sm:tracking-[0.16em]">
                 Varian Menu
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="type-display-xl text-white">
+              <div className="type-display-xl text-white whitespace-nowrap">
                 Level 1–
                 <CountUp
                   from={1}
@@ -224,13 +224,13 @@ export default function AboutPageClient({
                   duration={1.6}
                 />
               </div>
-              <div className="text-xs font-medium text-white/70 uppercase tracking-[0.16em]">
+              <div className="text-[11px] sm:text-xs font-medium text-white/75 uppercase tracking-[0.14em] sm:tracking-[0.16em]">
                 Pilihan Pedas
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="type-display-xl text-white">
+              <div className="type-display-xl text-white whitespace-nowrap">
                 <CountUp
                   to={stats.halalPercent}
                   suffix="%"
@@ -238,13 +238,13 @@ export default function AboutPageClient({
                   duration={1.9}
                 />
               </div>
-              <div className="text-xs font-medium text-white/70 uppercase tracking-[0.16em]">
+              <div className="text-[11px] sm:text-xs font-medium text-white/75 uppercase tracking-[0.14em] sm:tracking-[0.16em]">
                 Halal &amp; Segar
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <div className="type-display-xl text-white">
+              <div className="type-display-xl text-white whitespace-nowrap">
                 <CountUp
                   to={stats.happyCustomers}
                   separator="."
@@ -253,7 +253,7 @@ export default function AboutPageClient({
                   duration={2.2}
                 />
               </div>
-              <div className="text-xs font-medium text-white/70 uppercase tracking-[0.16em]">
+              <div className="text-[11px] sm:text-xs font-medium text-white/75 uppercase tracking-[0.14em] sm:tracking-[0.16em]">
                 Pelanggan Puas
               </div>
             </div>
@@ -264,9 +264,9 @@ export default function AboutPageClient({
       {/* 3. Tim Kami — Refined Subtle TiltedCard + Clean Editorial Grid */}
       <section
         id="tim-dapur"
-        className="w-full py-16 lg:py-24 bg-white scroll-mt-16"
+        className="w-full py-12 sm:py-16 lg:py-24 bg-white scroll-mt-16"
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
           <div className="text-center max-w-xl mx-auto mb-14 space-y-2">
             <BlurText
               text="Tim Kami"
@@ -307,7 +307,7 @@ export default function AboutPageClient({
             {team.map((member, index) => (
               <div
                 key={member.id}
-                className="flex flex-col items-center text-center"
+                className="flex flex-col items-center text-center max-w-[320px] sm:max-w-none w-full mx-auto"
               >
                 <div className="w-full">
                   <TiltedCard

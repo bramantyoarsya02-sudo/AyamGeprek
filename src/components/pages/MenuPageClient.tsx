@@ -47,9 +47,9 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
   return (
     <div className="flex flex-col w-full overflow-x-clip bg-white">
       {/* 1. Menu Catalog Section */}
-      <section className="w-full py-14 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center max-w-xl mx-auto space-y-2 mb-10">
+      <section className="w-full py-10 sm:py-14 lg:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="text-center max-w-xl mx-auto space-y-2 mb-8 sm:mb-10">
             <BlurText
               text="Renyah dan Pedas"
               trigger="load"
@@ -79,11 +79,11 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
           </div>
 
           {/* Minimal Filter Tabs + Quiet Search */}
-          <div className="flex flex-col items-center gap-5 mb-12">
+          <div className="flex flex-col items-center gap-4 sm:gap-5 mb-9 sm:mb-12">
             <div
               role="tablist"
               aria-label="Filter Kategori Menu"
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
             >
               {CATEGORIES.map((cat) => (
                 <button
@@ -92,7 +92,7 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
                   role="tab"
                   aria-selected={activeCategory === cat.id}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.1em] transition-all cursor-pointer ${
+                  className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.1em] transition-all cursor-pointer ${
                     activeCategory === cat.id
                       ? "bg-[#141414] text-white"
                       : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
@@ -103,19 +103,19 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
               ))}
             </div>
 
-            <div className="relative w-full max-w-xs">
+            <div className="relative w-full max-w-sm">
               <Search className="w-4 h-4 text-on-surface-variant/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari paket jumbo, rame-rame, sambal ijo..."
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414] transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 sm:py-2 rounded-full bg-surface-container-low border border-outline-variant text-sm focus:outline-none focus:border-[#141414] transition-colors"
               />
             </div>
           </div>
 
-          {/* Clean Borderless 4-Column Menu Grid */}
+          {/* Clean Borderless Responsive Menu Grid (2-col mobile, 3-col tablet, 4-col desktop) */}
           {filteredMenu.length === 0 ? (
             <div className="text-center py-16 space-y-1.5">
               <p className="type-headline-sm text-on-surface">
@@ -134,7 +134,7 @@ export default function MenuPageClient({ initialMenu }: MenuPageClientProps) {
               duration={1.15}
               ease="expo.out"
               stagger={0.085}
-              className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-9 lg:gap-x-6 lg:gap-y-11"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:gap-x-6 lg:gap-y-11"
             >
               {filteredMenu.map((item) => (
                 <MenuCard key={item.id} item={item} variant="catalog" />

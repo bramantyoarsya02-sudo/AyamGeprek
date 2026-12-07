@@ -71,7 +71,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             : "bg-[#0e0e0e]/95 backdrop-blur-md border-b border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.16)]"
         }`}
       >
-        <div className="h-[68px] max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-2 lg:grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="h-[60px] sm:h-[68px] max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-4">
           {/* Far Left: Minimal bare social icons (desktop) + Mobile brand */}
           <div className="flex items-center gap-4">
             <div className="hidden lg:flex items-center gap-4">
@@ -107,9 +107,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             {/* Mobile Logo */}
             <Link
               href="/"
-              className="flex lg:hidden items-center gap-2.5 group"
+              className="flex lg:hidden items-center gap-2 sm:gap-2.5 group min-w-0"
             >
-              <div className="relative h-8 w-8 rounded-full overflow-hidden shrink-0">
+              <div className="relative h-7 w-7 sm:h-8 sm:w-8 rounded-full overflow-hidden shrink-0">
                 <Image
                   src="/images/logo.jpg"
                   alt="Geprek-in Aja"
@@ -119,8 +119,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
                   priority
                 />
               </div>
-              <span className="font-display text-lg font-bold tracking-wider uppercase text-white">
-                Geprek-in Aja
+              <span className="font-display text-base sm:text-lg font-bold tracking-wider uppercase text-white whitespace-nowrap">
+                Geprek-in{" "}
+                <span className="text-secondary-container">Aja</span>
               </span>
             </Link>
           </div>
@@ -198,7 +199,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Far Right: Minimal Phone Number (like reference) + Subtle Cart + Mobile Toggle */}
-          <div className="flex items-center justify-end gap-5">
+          <div className="flex items-center justify-end gap-3.5 sm:gap-5">
             <a
               href={buildWhatsAppUrl(
                 "Halo Geprek-in Aja Pagelaran Ciomas, saya mau pesan ayam geprek!",
@@ -304,13 +305,17 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content (Home hero goes flush behind transparent navbar; subpages start cleanly below navbar) */}
-      <main className={`flex-1 w-full bg-surface ${isHome ? "" : "pt-[68px]"}`}>
+      <main
+        className={`flex-1 w-full bg-surface ${
+          isHome ? "" : "pt-[60px] sm:pt-[68px]"
+        }`}
+      >
         {children}
       </main>
 
       {/* Clean Pure-Black 4-Column Editorial Footer (matches reference) */}
-      <footer className="w-full bg-[#0e0e0e] text-white/85 pt-16 pb-10 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <footer className="w-full bg-[#0e0e0e] text-white/85 pt-12 sm:pt-16 pb-24 sm:pb-10 border-t border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
           {/* Col 1: Brand Summary */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
@@ -434,17 +439,17 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#141414] text-white shadow-xl border border-white/10 flex items-center gap-2 text-xs font-medium tracking-wide"
+          className="fixed bottom-20 sm:bottom-24 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] px-4 sm:px-5 py-2.5 rounded-full bg-[#141414] text-white shadow-xl border border-white/10 flex items-center gap-2 text-xs font-medium tracking-wide"
         >
           <CheckCircle2 className="w-4 h-4 text-[#4ade80] shrink-0" />
-          <span>{toast}</span>
+          <span className="truncate">{toast}</span>
         </div>
       )}
 
       {/* Clean Floating Bottom-Right Actions */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2.5 sm:gap-3">
         {waMenuOpen && (
-          <div className="w-72 rounded-xl bg-white text-on-surface shadow-2xl border border-outline-variant overflow-hidden">
+          <div className="w-72 max-w-[calc(100vw-2rem)] rounded-xl bg-white text-on-surface shadow-2xl border border-outline-variant overflow-hidden">
             <div className="bg-[#0e0e0e] text-white px-4 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />

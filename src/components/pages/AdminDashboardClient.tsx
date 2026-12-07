@@ -171,7 +171,7 @@ export default function AdminDashboardClient({
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-10 space-y-8">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-7 sm:py-10 space-y-6 sm:space-y-8">
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -258,7 +258,7 @@ export default function AdminDashboardClient({
       </AnimatedContent>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-outline-variant pb-3">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2 border-b border-outline-variant pb-3">
         {[
           {
             id: "orders",
@@ -287,7 +287,7 @@ export default function AdminDashboardClient({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id as typeof tab)}
-              className={`inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
                 tab === item.id
                   ? "bg-[#141414] text-white"
                   : "bg-surface-container-low text-on-surface-variant hover:bg-surface-container"

@@ -75,16 +75,18 @@ export default function ContactPageClient() {
     <div className="flex flex-col w-full overflow-x-clip bg-white">
       {/* 1. Split 2-Column Interactive Map + Contact Details */}
       <section className="w-full grid grid-cols-1 lg:grid-cols-2 bg-white">
-        {/* Left: Real Embedded Google Maps + Clean Floating Location Card */}
-        <div className="relative w-full min-h-[440px] lg:min-h-[620px] overflow-hidden bg-surface-container-low">
-          <iframe
-            title="Lokasi Geprek-in Aja Pagelaran Ciomas"
-            src={SITE_CONFIG.mapsEmbedUrl}
-            className="w-full h-full min-h-[440px] lg:min-h-[620px] border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+        {/* Left: Real Embedded Google Maps + Clean Floating Location Card (stacks cleanly on mobile so map stays usable) */}
+        <div className="relative w-full bg-white sm:bg-surface-container-low sm:min-h-[460px] lg:min-h-[620px]">
+          <div className="w-full h-[320px] sm:h-full sm:min-h-[460px] lg:min-h-[620px] overflow-hidden bg-surface-container-low">
+            <iframe
+              title="Lokasi Geprek-in Aja Pagelaran Ciomas"
+              src={SITE_CONFIG.mapsEmbedUrl}
+              className="w-full h-full min-h-[320px] sm:min-h-[460px] lg:min-h-[620px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
 
           <AnimatedContent
             trigger="mount"
@@ -92,7 +94,7 @@ export default function ContactPageClient() {
             scale={0.98}
             duration={1.15}
             ease="expo.out"
-            className="absolute top-6 left-6 right-6 sm:right-auto sm:w-80 bg-white/95 backdrop-blur-md rounded-lg p-5 shadow-xl border border-outline-variant/60"
+            className="relative z-10 mx-4 -mt-8 sm:m-0 sm:absolute sm:top-6 sm:left-6 sm:w-80 bg-white/95 backdrop-blur-md rounded-lg p-4 sm:p-5 shadow-xl border border-outline-variant/60"
           >
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center shrink-0">
@@ -122,7 +124,7 @@ export default function ContactPageClient() {
         </div>
 
         {/* Right: Clean Contact Details */}
-        <div className="w-full flex items-center justify-center px-6 py-14 lg:px-16 lg:py-20 bg-white">
+        <div className="w-full flex items-center justify-center px-4 sm:px-6 py-10 sm:py-14 lg:px-16 lg:py-20 bg-white">
           <div className="w-full max-w-lg space-y-7">
             <div className="space-y-2">
               <BlurText
@@ -279,7 +281,7 @@ export default function ContactPageClient() {
       </section>
 
       {/* 2. Full-Bleed Dark Catering Banner (Fixed/Parallax Layer Behind Content) */}
-      <section className="relative w-full py-28 lg:py-36 min-h-[420px] lg:min-h-[460px] flex items-center px-6 lg:px-12 overflow-hidden bg-[#120c08]">
+      <section className="relative w-full py-20 sm:py-28 lg:py-36 min-h-[340px] sm:min-h-[420px] lg:min-h-[460px] flex items-center px-4 sm:px-6 lg:px-12 overflow-hidden bg-[#120c08]">
         <ParallaxBackdrop
           mode="fixed-window"
           imageUrl="/images/kontak-banner.jpg"
@@ -287,7 +289,7 @@ export default function ContactPageClient() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/48 via-black/38 to-black/52 shadow-[inset_0_14px_28px_rgba(0,0,0,0.42),inset_0_-14px_28px_rgba(0,0,0,0.42)] pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-5 sm:space-y-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
           <SplitText
             text="ADA PERTANYAAN ATAU MAU PESAN KATERING?"
             tag="h2"

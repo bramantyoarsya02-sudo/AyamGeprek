@@ -47,23 +47,23 @@ export default function MenuDetailModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
         className="fixed inset-0 bg-black/65 backdrop-blur-xs"
         onClick={closeMenuModal}
       />
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl bg-surface-container-lowest overflow-hidden shadow-2xl border border-outline-variant/40">
+      <div className="relative z-10 w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-surface-container-lowest shadow-2xl border border-outline-variant/40">
         <button
           type="button"
           onClick={closeMenuModal}
           aria-label="Tutup Detail Menu"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-inverse-surface/80 text-white flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-inverse-surface/80 text-white flex items-center justify-center hover:bg-primary transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="relative w-full aspect-[4/3] max-h-[300px] bg-surface-container">
+        <div className="relative w-full aspect-[4/3] max-h-[240px] sm:max-h-[290px] bg-surface-container">
           <Image
             src={item.image}
             alt={item.name}
@@ -71,12 +71,12 @@ export default function MenuDetailModal() {
             sizes="(max-width: 768px) 100vw, 520px"
             className="object-cover object-center"
           />
-          <span className="absolute bottom-3 left-4 px-3 py-1 rounded-full bg-white/92 backdrop-blur-xs text-primary type-label-sm uppercase shadow">
+          <span className="absolute bottom-3 left-3.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-xs text-primary type-label-sm uppercase shadow">
             {item.badge}
           </span>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
           <div>
             <div className="flex items-start justify-between gap-3">
               <h3 className="type-headline-md uppercase text-on-surface leading-tight">
@@ -105,7 +105,7 @@ export default function MenuDetailModal() {
 
           {item.hasSpiceLevel && (
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-1">
                 <label className="type-label-lg text-on-surface flex items-center gap-1.5">
                   <Flame className="w-4 h-4 text-primary" />
                   <span>Pilih Level Pedas</span>
@@ -114,13 +114,13 @@ export default function MenuDetailModal() {
                   Level {spiceLevel} — {SPICE_LABELS[spiceLevel]}
                 </span>
               </div>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                 {[1, 2, 3, 4, 5].map((lvl) => (
                   <button
                     key={lvl}
                     type="button"
                     onClick={() => setSpiceLevel(lvl)}
-                    className={`py-2.5 rounded-xl font-bold text-sm transition-all cursor-pointer ${
+                    className={`py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
                       spiceLevel === lvl
                         ? "bg-primary text-white shadow-md scale-[1.03]"
                         : "bg-surface-container text-on-surface-variant hover:bg-secondary-fixed"
@@ -146,8 +146,8 @@ export default function MenuDetailModal() {
             />
           </div>
 
-          <div className="flex items-center gap-3 pt-1">
-            <div className="flex items-center gap-3 px-3 py-2 rounded-full bg-surface-container">
+          <div className="flex items-center gap-2.5 sm:gap-3 pt-1">
+            <div className="flex items-center gap-2.5 sm:gap-3 px-2.5 sm:px-3 py-2 rounded-full bg-surface-container shrink-0">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -155,7 +155,9 @@ export default function MenuDetailModal() {
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
-              <span className="font-bold w-6 text-center">{quantity}</span>
+              <span className="font-bold w-5 sm:w-6 text-center text-sm sm:text-base">
+                {quantity}
+              </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
@@ -168,10 +170,12 @@ export default function MenuDetailModal() {
             <button
               type="button"
               onClick={handleAdd}
-              className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-primary text-on-primary type-label-lg uppercase hover:bg-primary-container transition-colors shadow-md cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 sm:px-5 rounded-full bg-primary text-on-primary text-xs sm:text-[13px] font-semibold tracking-wider uppercase hover:bg-primary-container transition-colors shadow-md cursor-pointer"
             >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Tambah • {formatRupiah(item.price * quantity)}</span>
+              <ShoppingBag className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                Tambah • {formatRupiah(item.price * quantity)}
+              </span>
             </button>
           </div>
         </div>

@@ -44,6 +44,7 @@ const HERO_SLIDES = [
     subtitle:
       "Ayam goreng tepung super crispy digeprek langsung dengan sambal ulek dadakan pilihan Level 1 hingga Level 5.",
     image: "/images/hero-geprek.jpg",
+    objectPosition: "object-[72%_center] md:object-center",
   },
   {
     id: "slide-2",
@@ -52,6 +53,7 @@ const HERO_SLIDES = [
     subtitle:
       "1 Ayam Jumbo ekstra kriuk lengkap nasi pulen dan sambal ulek dadakan, atau pilih paket hemat berdua hingga rame-rame.",
     image: "/images/hero-spesialis.jpg",
+    objectPosition: "object-[70%_center] md:object-center",
   },
   {
     id: "slide-3",
@@ -60,6 +62,7 @@ const HERO_SLIDES = [
     subtitle:
       "Gratis ongkir area Pagelaran Ciomas minimal pesan 2 porsi, diantar hangat langsung dari dapur kami.",
     image: "/images/video-teaser.jpg",
+    objectPosition: "object-center",
   },
 ];
 
@@ -123,6 +126,21 @@ export default function HomePageClient({
   const [activeArticle, setActiveArticle] = useState<KitchenArticle | null>(
     null
   );
+  const [viewportTier, setViewportTier] = useState<
+    "mobile" | "tablet" | "desktop"
+  >("desktop");
+
+  useEffect(() => {
+    const updateTier = () => {
+      const w = window.innerWidth;
+      if (w < 640) setViewportTier("mobile");
+      else if (w < 1024) setViewportTier("tablet");
+      else setViewportTier("desktop");
+    };
+    updateTier();
+    window.addEventListener("resize", updateTier, { passive: true });
+    return () => window.removeEventListener("resize", updateTier);
+  }, []);
 
   const circularGalleryItems = React.useMemo(
     () =>
@@ -206,7 +224,7 @@ export default function HomePageClient({
       <section
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative w-full min-h-[600px] lg:min-h-[700px] flex items-center bg-[#0f0f0f] overflow-hidden"
+        className="relative w-full min-h-[540px] sm:min-h-[620px] lg:min-h-[700px] flex items-center bg-[#0f0f0f] overflow-hidden"
       >
         <ParallaxBackdrop mode="hero" speed={0.42}>
           {HERO_SLIDES.map((slide, i) => (
@@ -224,17 +242,17 @@ export default function HomePageClient({
                 fill
                 priority={i === 0}
                 sizes="100vw"
-                className="object-cover object-center"
+                className={`object-cover ${slide.objectPosition}`}
               />
             </div>
           ))}
         </ParallaxBackdrop>
 
-        {/* Clean dark editorial scrim (subtle left readability, food stays bright & appetizing) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/15" />
+        {/* Responsive editorial scrim (bottom-up on portrait phones, left-to-right on tablet/desktop) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30 md:bg-gradient-to-r md:from-black/80 md:via-black/45 md:to-black/15" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-12 pt-24 pb-20">
-          <div className="max-w-xl space-y-4">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 lg:px-12 pt-24 pb-16 sm:pb-20">
+          <div className="max-w-xl space-y-3.5 sm:space-y-4">
             <BlurText
               key={`eyebrow-${currentSlide.id}`}
               text={currentSlide.eyebrow}
@@ -282,12 +300,12 @@ export default function HomePageClient({
               duration={1.05}
               ease="expo.out"
               delay={0.48}
-              className="pt-3 flex flex-wrap items-center gap-3.5"
+              className="pt-2.5 sm:pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
             >
               <Magnet padding={28} magnetStrength={7} scale={1.02}>
                 <a
                   href="#menu-favorit"
-                  className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-primary text-white text-xs font-semibold uppercase tracking-[0.14em] hover:bg-primary-container transition-colors"
+                  className="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 rounded-full bg-primary text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-primary-container transition-colors"
                 >
                   Lihat Menu
                 </a>
@@ -301,7 +319,7 @@ export default function HomePageClient({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-7 py-3 rounded-full border border-white/60 text-white text-xs font-semibold uppercase tracking-[0.14em] hover:bg-white hover:text-[#141414] transition-all"
+                  className="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-white/60 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] hover:bg-white hover:text-[#141414] transition-all"
                 >
                   Pesan Sekarang
                 </a>
@@ -327,9 +345,9 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 2. Promo & Sorotan Resmi — React Bits FlexCarousel (Liquid Glass Infinite Carousel) */}
-      <section className="w-full py-12 lg:py-16 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-3 space-y-1.5">
+      {/* 2. Promo & Sorotan Resmi — React Bits FlexCarousel (Responsive Liquid Glass Carousel) */}
+      <section className="w-full py-10 sm:py-12 lg:py-16 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center mb-2 sm:mb-3 space-y-1.5">
           <BlurText
             text="Promo &amp; Sorotan Resmi"
             trigger="view"
@@ -353,7 +371,7 @@ export default function HomePageClient({
             ease="expo.out"
             className="type-headline-lg uppercase text-on-surface block"
           />
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-[11.5px] sm:text-xs text-on-surface-variant">
             Geser ke samping atau klik poster untuk memperbesar detail promo
           </p>
         </div>
@@ -363,19 +381,37 @@ export default function HomePageClient({
           duration={1.2}
           ease="power3.out"
           threshold={0.06}
-          className="relative w-full h-[460px] sm:h-[540px] lg:h-[600px] text-on-surface"
+          className="relative w-full h-[430px] sm:h-[520px] lg:h-[600px] text-on-surface"
         >
           <FlexCarousel
             items={OFFICIAL_PROMO_CAROUSEL}
             preset="liquid"
             intro="rise"
             fit="natural"
-            cardHeight={0.66}
-            gap={22}
-            radius={14}
-            bend={0.26}
-            reach={0.34}
-            dispersion={0.32}
+            cardHeight={
+              viewportTier === "mobile"
+                ? 0.58
+                : viewportTier === "tablet"
+                ? 0.62
+                : 0.66
+            }
+            gap={
+              viewportTier === "mobile"
+                ? 14
+                : viewportTier === "tablet"
+                ? 18
+                : 22
+            }
+            radius={viewportTier === "mobile" ? 12 : 14}
+            bend={
+              viewportTier === "mobile"
+                ? 0.18
+                : viewportTier === "tablet"
+                ? 0.22
+                : 0.26
+            }
+            reach={viewportTier === "mobile" ? 0.28 : 0.34}
+            dispersion={viewportTier === "mobile" ? 0.22 : 0.32}
             liquid={0.35}
             squeeze={0.14}
             focusOnClick
@@ -387,12 +423,12 @@ export default function HomePageClient({
         </FadeContent>
       </section>
 
-      {/* 3. Menu Favorit (Borderless Clean 4x2 Editorial Grid like Reference!) */}
+      {/* 3. Menu Favorit (Borderless Clean Responsive Grid: 2-col mobile, 4-col desktop) */}
       <section
         id="menu-favorit"
-        className="w-full max-w-7xl mx-auto px-6 lg:px-12 pt-6 pb-16 lg:pb-20 scroll-mt-20"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-4 sm:pt-6 pb-14 sm:pb-16 lg:pb-20 scroll-mt-20"
       >
-        <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
+        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-12 space-y-2">
           <BlurText
             text="Renyah dan Pedas"
             trigger="view"
@@ -431,7 +467,7 @@ export default function HomePageClient({
           ease="expo.out"
           stagger={0.11}
           threshold={0.07}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 lg:gap-x-6 lg:gap-y-10"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 gap-y-7 sm:gap-x-5 sm:gap-y-8 lg:gap-x-6 lg:gap-y-10"
         >
           {featuredMenu.map((item) => (
             <MenuCard key={item.id} item={item} variant="home" />
@@ -457,7 +493,7 @@ export default function HomePageClient({
       </section>
 
       {/* 4. Full-Bleed Dark Video Teaser + Clean Animated Stats Strip (Fixed/Parallax Window) */}
-      <section className="relative w-full min-h-[440px] lg:min-h-[520px] bg-[#0f0f0f] overflow-hidden flex flex-col justify-between">
+      <section className="relative w-full min-h-[380px] sm:min-h-[440px] lg:min-h-[520px] bg-[#0f0f0f] overflow-hidden flex flex-col justify-between">
         <ParallaxBackdrop
           mode="fixed-window"
           imageUrl="/images/video-teaser.jpg"
@@ -466,24 +502,24 @@ export default function HomePageClient({
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/82 shadow-[inset_0_18px_36px_rgba(0,0,0,0.48),inset_0_-18px_36px_rgba(0,0,0,0.48)] pointer-events-none" />
 
         {/* Clean Minimal Outlined Play Circle (exact reference look, zero ping animation) */}
-        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-16 pb-10">
+        <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-12 sm:pt-16 pb-8 sm:pb-10">
           <Magnet padding={35} magnetStrength={6} scale={1.05}>
             <button
               type="button"
               onClick={() => setVideoModalOpen(true)}
               aria-label="Putar Video Dapur Geprek-in Aja"
-              className="w-16 h-16 rounded-full border border-white/80 bg-black/25 backdrop-blur-xs text-white flex items-center justify-center hover:bg-white hover:text-[#141414] transition-all duration-300 cursor-pointer"
+              className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/80 bg-black/25 backdrop-blur-xs text-white flex items-center justify-center hover:bg-white hover:text-[#141414] transition-all duration-300 cursor-pointer"
             >
-              <Play className="w-6 h-6 fill-current ml-0.5" />
+              <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5" />
             </button>
           </Magnet>
         </div>
 
         {/* Clean Restrained Animated Stats Bar (React Bits CountUp) */}
         <div className="relative z-10 border-t border-white/10 bg-black/45 backdrop-blur-xs">
-          <div className="max-w-5xl mx-auto px-6 lg:px-12 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 py-5 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-bold text-white leading-none">
+              <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-none whitespace-nowrap">
                 <CountUp
                   to={stats.menuVariants}
                   suffix="+"
@@ -491,12 +527,12 @@ export default function HomePageClient({
                   duration={1.8}
                 />
               </div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/65 mt-1.5">
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/70 mt-1.5">
                 Varian Menu
               </p>
             </div>
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-bold text-white leading-none">
+              <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-none whitespace-nowrap">
                 Level 1–
                 <CountUp
                   from={1}
@@ -505,12 +541,12 @@ export default function HomePageClient({
                   duration={1.6}
                 />
               </div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/65 mt-1.5">
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/70 mt-1.5">
                 Pilihan Pedas
               </p>
             </div>
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-bold text-white leading-none">
+              <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-none whitespace-nowrap">
                 <CountUp
                   to={stats.halalPercent}
                   suffix="%"
@@ -518,12 +554,12 @@ export default function HomePageClient({
                   duration={1.8}
                 />
               </div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/65 mt-1.5">
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/70 mt-1.5">
                 Halal &amp; Segar
               </p>
             </div>
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-bold text-white leading-none">
+              <div className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-none whitespace-nowrap">
                 <CountUp
                   to={stats.happyCustomers}
                   separator="."
@@ -532,7 +568,7 @@ export default function HomePageClient({
                   duration={2.1}
                 />
               </div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-white/65 mt-1.5">
+              <p className="text-[10.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/70 mt-1.5">
                 Pelanggan Puas
               </p>
             </div>
@@ -540,9 +576,9 @@ export default function HomePageClient({
         </div>
       </section>
 
-      {/* 5. Dari Dapur Kami (Clean Borderless 3-Column Editorial Blog like Reference!) */}
-      <section className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20">
-        <div className="text-center mb-12">
+      {/* 5. Dari Dapur Kami (Responsive 1-col mobile, 2-col tablet, 3-col desktop) */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div className="text-center mb-9 sm:mb-12">
           <SplitText
             text="DARI DAPUR KAMI"
             tag="h2"
@@ -566,7 +602,7 @@ export default function HomePageClient({
           ease="expo.out"
           stagger={0.16}
           threshold={0.08}
-          className="grid grid-cols-1 md:grid-cols-3 gap-7"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 lg:gap-7"
         >
           {articles.map((article) => (
             <article
@@ -605,9 +641,9 @@ export default function HomePageClient({
         </AnimatedContent>
       </section>
 
-      {/* 6. Galeri Instagram — React Bits CircularGallery */}
-      <section className="w-full pb-16 lg:pb-20 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 text-center mb-4 space-y-1.5">
+      {/* 6. Galeri Instagram — Responsive React Bits CircularGallery */}
+      <section className="w-full pb-12 sm:pb-16 lg:pb-20 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center mb-3 sm:mb-4 space-y-1.5">
           <BlurText
             text="Galeri Kami"
             trigger="view"
@@ -631,7 +667,7 @@ export default function HomePageClient({
             ease="expo.out"
             className="type-headline-lg uppercase text-on-surface block"
           />
-          <p className="text-xs text-on-surface-variant">
+          <p className="text-[11.5px] sm:text-xs text-on-surface-variant">
             Geser ke samping atau klik foto untuk melihat tampilan penuh
           </p>
         </div>
@@ -641,19 +677,43 @@ export default function HomePageClient({
           duration={1.25}
           ease="power3.out"
           threshold={0.08}
-          className="relative w-full h-[430px] sm:h-[500px] lg:h-[540px]"
+          className="relative w-full h-[380px] sm:h-[470px] lg:h-[540px]"
         >
           <CircularGallery
             items={circularGalleryItems}
-            bend={2.2}
+            bend={
+              viewportTier === "mobile"
+                ? 1.4
+                : viewportTier === "tablet"
+                ? 1.8
+                : 2.2
+            }
             textColor="#141414"
             borderRadius={0.05}
-            font='600 22px "Plus Jakarta Sans", sans-serif'
+            font={
+              viewportTier === "mobile"
+                ? '600 16px "Plus Jakarta Sans", sans-serif'
+                : viewportTier === "tablet"
+                ? '600 19px "Plus Jakarta Sans", sans-serif'
+                : '600 22px "Plus Jakarta Sans", sans-serif'
+            }
             scrollSpeed={1.8}
             scrollEase={0.045}
-            itemSize={0.96}
+            itemSize={
+              viewportTier === "mobile"
+                ? 0.82
+                : viewportTier === "tablet"
+                ? 0.9
+                : 0.96
+            }
             itemAspect={0.82}
-            gap={0.22}
+            gap={
+              viewportTier === "mobile"
+                ? 0.16
+                : viewportTier === "tablet"
+                ? 0.2
+                : 0.22
+            }
             wave={0.65}
             fadeEdges={0.14}
             shadow={0.2}
@@ -684,9 +744,9 @@ export default function HomePageClient({
       {/* 7. Komentar & Ulasan Pelanggan (Powered by SQLite) */}
       <section
         id="ulasan"
-        className="w-full py-16 lg:py-20 bg-surface-container-low border-t border-outline-variant"
+        className="w-full py-12 sm:py-16 lg:py-20 bg-surface-container-low border-t border-outline-variant"
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-1.5">
               <BlurText
@@ -921,20 +981,20 @@ export default function HomePageClient({
 
       {/* Article Reader Modal */}
       {activeArticle && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4">
           <div
             className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={() => setActiveArticle(null)}
           />
-          <article className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-outline-variant">
+          <article className="relative z-10 w-full sm:max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-2xl sm:rounded-xl bg-white shadow-2xl border border-outline-variant">
             <button
               type="button"
               onClick={() => setActiveArticle(null)}
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-primary cursor-pointer"
+              className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-primary cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <div className="relative w-full h-64 bg-surface-container-low">
+            <div className="relative w-full h-48 sm:h-64 bg-surface-container-low">
               <Image
                 src={activeArticle.image}
                 alt={activeArticle.title}
@@ -943,7 +1003,7 @@ export default function HomePageClient({
                 className="object-cover"
               />
             </div>
-            <div className="p-6 sm:p-8 space-y-4">
+            <div className="p-5 sm:p-8 space-y-4">
               <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-primary">
                 <span>{activeArticle.category}</span>
                 <span className="text-outline-variant">•</span>
