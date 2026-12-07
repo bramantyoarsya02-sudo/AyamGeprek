@@ -1047,12 +1047,12 @@ const CircularGallery = ({
     };
 
     const onWheel = (event: WheelEvent) => {
-      const isHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
-      if (!isHorizontal && !event.shiftKey) return;
+      const strongHorizontal =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY) * 2 && Math.abs(event.deltaX) > 4;
+      if (!strongHorizontal && !event.shiftKey) return;
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? view.height : 1;
-      const delta = isHorizontal ? event.deltaX : event.deltaY;
+      const delta = strongHorizontal ? event.deltaX : event.deltaY;
       if (!delta) return;
-      event.preventDefault();
       state.target += delta * unit * (settingsRef.current.scrollSpeed / 2);
       state.lastInput = performance.now();
       clearTimeout(snapTimer);
@@ -1125,7 +1125,7 @@ const CircularGallery = ({
     container.addEventListener('pointerup', onPointerUp);
     container.addEventListener('pointercancel', onPointerCancel);
     container.addEventListener('pointerleave', onPointerLeave);
-    container.addEventListener('wheel', onWheel, { passive: false });
+    container.addEventListener('wheel', onWheel, { passive: true });
     container.addEventListener('keydown', onKeyDown);
     container.addEventListener('focusin', onFocusIn);
     container.addEventListener('focusout', onFocusOut);

@@ -948,7 +948,7 @@ const FlexCarousel = ({
         autoplayAt = now;
         step(m, 1);
       }
-      if (s.autoplay && !reducedMotion) animating = true;
+      const keepAutoplayAlive = s.autoplay && !reducedMotion;
 
       const travel = Math.abs(pos - lastPos) / dt;
       lastPos = pos;
@@ -1118,7 +1118,7 @@ const FlexCarousel = ({
         else container.removeAttribute('data-hover');
       }
 
-      if (visible && (animating || waiting || dirty || pointer.down)) raf = requestAnimationFrame(frame);
+      if (visible && (animating || keepAutoplayAlive || waiting || dirty || pointer.down)) raf = requestAnimationFrame(frame);
     };
 
     const start = () => {
@@ -1169,7 +1169,7 @@ const FlexCarousel = ({
             pointer.down = false;
             return;
           }
-          if (Math.abs(dx) > slop) {
+          if (Math.abs(dx) > slop && (!pointer.touch || Math.abs(dx) > Math.abs(dy) * 1.5)) {
             pointer.dragging = true;
             pointer.startX = x;
             pointer.startPos = pos;
@@ -1263,13 +1263,16 @@ const FlexCarousel = ({
         dy = 0;
       }
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
-      const horizontal = Math.abs(dx) > Math.abs(dy);
-      if (!horizontal && !s.captureWheel) return;
-      e.preventDefault();
+      // Require strong horizontal dominance so diagonal vertical scroll never steals page scrolling
+      const strongHorizontal = Math.abs(dx) > Math.abs(dy) * 2 && Math.abs(dx) > 4;
+      if (!strongHorizontal && !s.captureWheel) return;
+      if (s.captureWheel) {
+        e.preventDefault();
+      }
       skipIntro();
       interactedAt = performance.now();
       if (closeFocus()) return;
-      const delta = Math.max(-120, Math.min(120, (horizontal ? dx : dy) * unit));
+      const delta = Math.max(-120, Math.min(120, (strongHorizontal ? dx : dy) * unit));
       goal += delta * 1.25;
       mode = 'wheel';
       wheelAt = performance.now();
@@ -1320,12 +1323,13 @@ const FlexCarousel = ({
       if (!document.hidden) start();
     };
 
+    const wheelPassive = !(settingsRef.current?.captureWheel ?? captureWheel);
     container.addEventListener('pointerdown', onPointerDown);
     container.addEventListener('pointermove', onPointerMove);
     container.addEventListener('pointerup', onPointerUp);
     container.addEventListener('pointerleave', onPointerLeave);
     container.addEventListener('pointercancel', onPointerCancel);
-    container.addEventListener('wheel', onWheel, { passive: false });
+    container.addEventListener('wheel', onWheel, { passive: wheelPassive });
     container.addEventListener('keydown', onKeyDown);
     container.addEventListener('focus', onFocus);
     container.addEventListener('blur', onBlur);
@@ -1380,7 +1384,7 @@ const FlexCarousel = ({
   return (
     <div
       ref={containerRef}
-      className={`relative h-full w-full cursor-grab touch-pan-y select-none overflow-hidden overscroll-contain outline-none [-webkit-tap-highlight-color:transparent] focus-visible:shadow-[inset_0_0_0_2px_rgba(128,128,140,0.55)] data-[hover=open]:cursor-zoom-in data-[hover=close]:cursor-zoom-out data-[dragging]:cursor-grabbing ${className}`.trim()}
+      className={`relative h-full w-full cursor-grab touch-pan-y select-none overflow-hidden outline-none [-webkit-tap-highlight-color:transparent] focus-visible:shadow-[inset_0_0_0_2px_rgba(128,128,140,0.55)] data-[hover=open]:cursor-zoom-in data-[hover=close]:cursor-zoom-out data-[dragging]:cursor-grabbing ${className}`.trim()}
       style={{ ...style, '--flex-carousel-half': `${Math.min(Math.max(cardHeight, 0.05), 1) * 50}%` } as CSSProperties}
       role="region"
       aria-roledescription="carousel"
