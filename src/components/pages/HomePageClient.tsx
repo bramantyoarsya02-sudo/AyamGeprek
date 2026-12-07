@@ -12,6 +12,7 @@ import CountUp from "@/components/CountUp";
 import Magnet from "@/components/Magnet";
 import CircularGallery from "@/components/CircularGallery";
 import FlexCarousel, { type FlexCarouselItem } from "@/components/FlexCarousel";
+import ParallaxBackdrop from "@/components/ParallaxBackdrop";
 import MenuCard from "@/components/MenuCard";
 import { InstagramIcon, YouTubeIcon } from "@/components/BrandIcons";
 import { useCart } from "@/components/providers/CartContext";
@@ -201,30 +202,33 @@ export default function HomePageClient({
 
   return (
     <div className="flex flex-col w-full overflow-x-clip bg-white">
-      {/* 1. Full-Bleed Editorial Hero (Navbar floats transparently on top like reference) */}
+      {/* 1. Full-Bleed Editorial Hero (Smooth Depth Parallax Behind Next Content Layer) */}
       <section
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         className="relative w-full min-h-[600px] lg:min-h-[700px] flex items-center bg-[#0f0f0f] overflow-hidden"
       >
-        {HERO_SLIDES.map((slide, i) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 w-full h-full transition-all duration-1000 ease-out ${i === slideIdx
-              ? "opacity-100 scale-[1.03]"
-              : "opacity-0 scale-100 pointer-events-none"
+        <ParallaxBackdrop mode="hero" speed={0.42}>
+          {HERO_SLIDES.map((slide, i) => (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 w-full h-full transition-all duration-1000 ease-out ${
+                i === slideIdx
+                  ? "opacity-100 scale-[1.03]"
+                  : "opacity-0 scale-100 pointer-events-none"
               }`}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.title}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-        ))}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.title}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          ))}
+        </ParallaxBackdrop>
 
         {/* Clean dark editorial scrim (subtle left readability, food stays bright & appetizing) */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/15" />
@@ -452,24 +456,14 @@ export default function HomePageClient({
         </AnimatedContent>
       </section>
 
-      {/* 4. Full-Bleed Dark Video Teaser + Clean Animated Stats Strip */}
-      <section className="relative w-full min-h-[420px] lg:min-h-[500px] bg-[#0f0f0f] overflow-hidden flex flex-col justify-between">
-        <FadeContent
-          effect="fade"
-          duration={1.4}
-          ease="power2.out"
-          threshold={0.05}
-          className="absolute inset-0 w-full h-full"
-        >
-          <Image
-            src="/images/video-teaser.jpg"
-            alt="Dapur Crispy Geprek-in Aja Pagelaran Ciomas"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-        </FadeContent>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/80" />
+      {/* 4. Full-Bleed Dark Video Teaser + Clean Animated Stats Strip (Fixed/Parallax Window) */}
+      <section className="relative w-full min-h-[440px] lg:min-h-[520px] bg-[#0f0f0f] overflow-hidden flex flex-col justify-between">
+        <ParallaxBackdrop
+          mode="fixed-window"
+          imageUrl="/images/video-teaser.jpg"
+          alt="Dapur Crispy Geprek-in Aja Pagelaran Ciomas"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/82 shadow-[inset_0_18px_36px_rgba(0,0,0,0.48),inset_0_-18px_36px_rgba(0,0,0,0.48)] pointer-events-none" />
 
         {/* Clean Minimal Outlined Play Circle (exact reference look, zero ping animation) */}
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pt-16 pb-10">

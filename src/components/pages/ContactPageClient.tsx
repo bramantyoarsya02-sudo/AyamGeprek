@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import {
   MapPin,
   Phone,
@@ -17,6 +16,7 @@ import BlurText from "@/components/BlurText";
 import AnimatedContent from "@/components/AnimatedContent";
 import FadeContent from "@/components/FadeContent";
 import Magnet from "@/components/Magnet";
+import ParallaxBackdrop from "@/components/ParallaxBackdrop";
 import {
   InstagramIcon,
   TikTokIcon,
@@ -278,18 +278,14 @@ export default function ContactPageClient() {
         </div>
       </section>
 
-      {/* 2. Full-Bleed Dark Catering Banner */}
-      <section className="relative w-full py-24 px-6 lg:px-12 overflow-hidden bg-[#0f0f0f]">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/kontak-banner.jpg"
-            alt="Pesan Katering Ayam Geprek-in Aja"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/70" />
+      {/* 2. Full-Bleed Dark Catering Banner (Fixed/Parallax Layer Behind Content) */}
+      <section className="relative w-full py-28 lg:py-36 min-h-[380px] lg:min-h-[430px] flex items-center px-6 lg:px-12 overflow-hidden bg-[#0f0f0f]">
+        <ParallaxBackdrop
+          mode="fixed-window"
+          imageUrl="/images/kontak-banner.jpg"
+          alt="Pesan Katering Ayam Geprek-in Aja"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/62 to-black/75 shadow-[inset_0_18px_36px_rgba(0,0,0,0.5),inset_0_-18px_36px_rgba(0,0,0,0.5)] pointer-events-none" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
           <SplitText

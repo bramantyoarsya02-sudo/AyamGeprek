@@ -10,6 +10,7 @@ import FadeContent from "@/components/FadeContent";
 import CountUp from "@/components/CountUp";
 import TiltedCard from "@/components/TiltedCard";
 import Magnet from "@/components/Magnet";
+import ParallaxBackdrop from "@/components/ParallaxBackdrop";
 import type { CustomerReview, StoreStats, TeamMember } from "@/lib/types";
 
 interface AboutPageClientProps {
@@ -180,18 +181,15 @@ export default function AboutPageClient({
         </div>
       </section>
 
-      {/* 2. Clean Dark Animated Stats Banner (React Bits CountUp) */}
-      <section className="relative w-full py-20 lg:py-24 overflow-hidden bg-[#0f0f0f] text-white">
-        <div className="absolute inset-0 opacity-30">
-          <Image
-            src="/images/stats-bg.jpg"
-            alt="Background kuliner Geprek-in Aja"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-black/60" />
+      {/* 2. Clean Dark Animated Stats Banner (Fixed/Parallax Window + React Bits CountUp) */}
+      <section className="relative w-full py-24 lg:py-28 overflow-hidden bg-[#0f0f0f] text-white">
+        <ParallaxBackdrop
+          mode="fixed-window"
+          imageUrl="/images/stats-bg.jpg"
+          alt="Background kuliner Geprek-in Aja"
+          imageOpacityClass="opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/70 shadow-[inset_0_18px_36px_rgba(0,0,0,0.5),inset_0_-18px_36px_rgba(0,0,0,0.5)] pointer-events-none" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
           <AnimatedContent
