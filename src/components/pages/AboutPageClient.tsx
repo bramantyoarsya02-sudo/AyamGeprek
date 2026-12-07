@@ -182,16 +182,16 @@ export default function AboutPageClient({
       </section>
 
       {/* 2. Clean Dark Animated Stats Banner (Fixed/Parallax Window + React Bits CountUp) */}
-      <section className="relative w-full py-24 lg:py-28 overflow-hidden bg-[#0f0f0f] text-white">
+      <section className="relative w-full py-24 lg:py-32 min-h-[340px] lg:min-h-[390px] flex items-center overflow-hidden bg-[#120c08] text-white">
         <ParallaxBackdrop
           mode="fixed-window"
           imageUrl="/images/stats-bg.jpg"
           alt="Background kuliner Geprek-in Aja"
-          imageOpacityClass="opacity-45"
+          imageOpacityClass="opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/70 shadow-[inset_0_18px_36px_rgba(0,0,0,0.5),inset_0_-18px_36px_rgba(0,0,0,0.5)] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/42 to-black/55 shadow-[inset_0_14px_28px_rgba(0,0,0,0.42),inset_0_-14px_28px_rgba(0,0,0,0.42)] pointer-events-none" />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-12">
+        <div className="relative z-10 max-w-6xl mx-auto w-full px-6 lg:px-12 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
           <AnimatedContent
             distance={40}
             duration={1.15}

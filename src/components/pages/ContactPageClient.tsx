@@ -279,15 +279,15 @@ export default function ContactPageClient() {
       </section>
 
       {/* 2. Full-Bleed Dark Catering Banner (Fixed/Parallax Layer Behind Content) */}
-      <section className="relative w-full py-28 lg:py-36 min-h-[380px] lg:min-h-[430px] flex items-center px-6 lg:px-12 overflow-hidden bg-[#0f0f0f]">
+      <section className="relative w-full py-28 lg:py-36 min-h-[420px] lg:min-h-[460px] flex items-center px-6 lg:px-12 overflow-hidden bg-[#120c08]">
         <ParallaxBackdrop
           mode="fixed-window"
           imageUrl="/images/kontak-banner.jpg"
           alt="Pesan Katering Ayam Geprek-in Aja"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/62 to-black/75 shadow-[inset_0_18px_36px_rgba(0,0,0,0.5),inset_0_-18px_36px_rgba(0,0,0,0.5)] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/48 via-black/38 to-black/52 shadow-[inset_0_14px_28px_rgba(0,0,0,0.42),inset_0_-14px_28px_rgba(0,0,0,0.42)] pointer-events-none" />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+        <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]">
           <SplitText
             text="ADA PERTANYAAN ATAU MAU PESAN KATERING?"
             tag="h2"

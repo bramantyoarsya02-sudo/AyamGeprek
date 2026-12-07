@@ -62,10 +62,11 @@ export default function ParallaxBackdrop({
         return;
       }
 
-      // For "fixed-window": desktop uses native CSS `bg-fixed` (zero lag, true fixed layer behind content).
-      // Only run JS GPU parallax on mobile / coarse-pointer viewports (< 1024px) where `bg-fixed` breaks on iOS.
+      // For "fixed-window": desktop/laptop (>= 768px with hover pointer) uses native CSS `md:bg-fixed`
+      // (zero lag, exact viewport-pinned window behind scrolling white content sheets).
+      // Only run JS GPU parallax on touch/mobile viewports (< 768px) where `bg-fixed` is unsupported on iOS.
       const isDesktopFixed =
-        window.matchMedia?.("(min-width: 1024px) and (hover: hover)").matches ??
+        window.matchMedia?.("(min-width: 768px) and (hover: hover)").matches ??
         false;
       if (isDesktopFixed && imageUrl && !children) {
         layer.style.transform = "";
@@ -125,7 +126,7 @@ export default function ParallaxBackdrop({
         <div
           ref={layerRef}
           style={{ backgroundImage: `url("${imageUrl}")` }}
-          className={`absolute -inset-y-[24%] inset-x-0 lg:inset-0 bg-cover bg-center bg-no-repeat lg:bg-fixed will-change-transform lg:will-change-auto ${imageOpacityClass}`}
+          className={`absolute -inset-y-[24%] inset-x-0 md:inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed will-change-transform md:will-change-auto ${imageOpacityClass}`}
         />
       ) : (
         <div
